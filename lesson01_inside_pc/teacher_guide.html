@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>讲师备课手册 · 第一课：透视你的电脑</title>
+  <link rel="stylesheet" href="../assets/deck.css" />
+</head>
+<body>
+  <header class="hud-bar">
+    <div class="hud-left">
+      <a class="hud-brand" href="../index.html">🏠 <span class="brand-text">返回首页大厅</span></a>
+      <span class="mission-pill">TEACHER GUIDE · LESSON 01</span>
+    </div>
+    <div class="hud-right">
+      <a class="btn-action" style="padding:5px 12px; font-size:0.84rem;" href="slides.html">▶ 打开互动课件 (13 页)</a>
+    </div>
+  </header>
+
+  <main class="guide-wrap">
+    <section class="guide-card card-accent-cyan">
+      <div class="guide-meta">
+        <span class="slide-tag">第一课 · 讲师备课手册</span>
+        <span class="slide-tag green">目标时长：30–40 分钟</span>
+        <span class="slide-tag violet">适用对象：12–13 岁（一人一台 Windows）</span>
+      </div>
+      <h1 style="margin:6px 0 8px; font-size:1.7rem;">透视你的电脑：硬件 · 程序变量 · 性能与驱动</h1>
+      <p style="margin:0; color:var(--text-muted); font-size:0.95rem;">
+        <strong>课前 2 分钟准备：</strong>① 提前把要压轴展示的台式机<strong>拔掉电源线、长按开机键 5 秒放掉余电</strong>，拧松侧板螺丝方便 Slide 13 直接打开指认（不用拆零件）；② 确认两个孩子的 Windows 电脑开机、备好耳机/麦克风。课堂内按键盘 <kbd>T</kbd> 键可在课件底部随时开关简洁提示条。
+      </p>
+    </section>
+
+    <section class="guide-card card-accent-amber">
+      <h3>Slide 1 · 封面：本节课四大通关路线（00:00 – 01:30）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>点击右上角 <kbd>▶ 30:00</kbd> 启动倒计时，按 <kbd>F</kbd> 全屏。</div>
+      <div class="guide-quote">🗣️ “今天不枯燥背概念！我们要从打游戏的视角打开电脑黑盒子：搞懂写出来的代码和变量到底住在哪、边玩边看电脑心电图、自己修麦克风和高刷屏，最后再把真台式机打开挨个寻宝！”</div>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 2 · 认识机箱里的 6 位幕后英雄（01:30 – 06:00）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>依次点击上方的 6 个药丸按钮（或示意图上的组件），每个零件只讲<strong>1 句比喻 + 1 个游戏例子</strong>（真机实物留到 Slide 13 压轴再找）。</div>
+      <div class="guide-row"><strong>💡 重点讲清：</strong>CPU（主厨，算逻辑）vs GPU（几千个小画师，画 3D 和界面）vs RAM（大书桌，断电清空）vs SSD（大仓库，永久存）。顺手点出背面<strong>显示器线要插下面独立显卡横排口 ✅，别插主板竖排口 ❌</strong>。</div>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 3 · 断电大实验 + 查自己电脑户口（06:00 – 09:30）</h3>
+      <div class="guide-row"><strong>🗣️ 提问：</strong>“突然断电，没按 <code>Ctrl+S</code> 的作业和 Minecraft 城堡存档分别去哪了？” → 猜完点击红色按钮 <code>🔌 点击模拟：突然断电！</code>。</div>
+      <div class="guide-row"><strong>💻 孩子动手：</strong>两人在各自 Windows 按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → 点左侧 <strong>Performance</strong>，互报 4 项配置（CPU Cores / Memory GB / SSD 或 HDD / 有没有 GPU 0 + GPU 1）。</div>
+    </section>
+
+    <section class="guide-card card-accent-violet">
+      <h3>Slide 4 · ⭐ 程序、变量与界面到底“住”在哪？（09:30 – 14:00）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>按顺序点击顶部 <strong>1️⃣ → 2️⃣ → 3️⃣ → 4️⃣</strong> 四个按钮，结合左边 6 行 <code>game.py</code> 代码讲解：</div>
+      <ul class="checklist" style="margin-top:8px;">
+        <li><strong>1️⃣ 写完保存：</strong>源代码 <code>game.py</code>、图片和以后的文件系统，都存在<strong>磁盘（SSD）</strong>里。</li>
+        <li><strong>2️⃣ 双击运行：</strong>操作系统把代码搬进<strong>内存（RAM）</strong>，变量 <code>hp = 100</code>、<code>coins = 50</code> 就住在内存里；<strong>GPU</strong> 把血条画成图形界面。</li>
+        <li><strong>3️⃣ 踩到苦力怕：</strong><strong>CPU</strong> 执行 <code>if</code> 和减法算出 <code>hp = 60</code>，改写内存里的变量，GPU 立刻重画界面。</li>
+        <li><strong>4️⃣ 没保存断电：</strong>内存里的变量瞬间清零，但磁盘文件系统里的 <code>game.py</code> 源代码完好无损！</li>
+      </ul>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 5 · Loading 进度条真相 + 一秒分屏（14:00 – 17:00）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>点击 <code>▶ 点击模拟：启动 Minecraft 世界</code>，让他们看到 Loading 结束后 Disk 掉回 1%、RAM 留在高位。</div>
+      <div class="guide-row"><strong>💻 孩子动手搭实验台：</strong>选中 Task Manager 按 <kbd>Win</kbd>+<kbd>←</kbd>（贴左屏），打开浏览器/游戏按 <kbd>Win</kbd>+<kbd>→</kbd>（贴右屏）。</div>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 6 · 三连真实压力实验（17:00 – 22:00）</h3>
+      <div class="guide-row"><strong>🧪 实验 1（抓包 Loading）：</strong>右屏启动 Minecraft / Roblox 进地图，盯左屏 <code>Disk</code> 先冲高后掉回 ~0%。</div>
+      <div class="guide-row"><strong>🧪 实验 2（粒子压榨测 FPS）：</strong>直接点击卡片内置粒子按钮从 <strong>500 → 3,500 → 12,000</strong>，看着右上角 FPS 掉下去（有外网也可点下方 WebGL 3 万条鱼链接）。</div>
+      <div class="guide-row"><strong>🧪 实验 3（塞满书桌）：</strong>记下 Memory GB → 右屏连开 10 个标签看上涨 → 教他们连按 <kbd>Ctrl</kbd>+<kbd>W</kbd> 极速关标签看回落。</div>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 7 · 互动诊断台：瓶颈（Bottleneck）与网络延迟（22:00 – 24:30）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>切换 4 个游戏场景，总结口诀：<strong>“哪条柱子最先顶到 90%–100% 变红，谁就是瓶颈。”</strong>最后点开底部思考题翻牌，讲清<strong>本地画面卡 = FPS 低</strong>，<strong>联机人物瞬移 = 网络 Ping 高</strong>。</div>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 8 · 什么是驱动（Driver）= 同声传译（24:30 – 26:30）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>保持绿色状态点 3 条指令，再切红色状态模拟驱动罢工。顺带一句话解释：新鼠标一插 USB 3 秒就能用叫 <strong>Plug &amp; Play（即插即用）</strong>。</div>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 9 · 互动实验室：Device Manager 设备管理器（26:30 – 29:00）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>先在课件模拟窗口里点 <code>🔧 右键 → 更新驱动</code> 修好黄色感叹号显卡，再点 <code>🔌 模拟插拔 USB 鼠标</code> 体验列表刷新。</div>
+      <div class="guide-row"><strong>💻 孩子动手：</strong>按 <kbd>Win</kbd>+<kbd>X</kbd> → 打开真实电脑的 <strong>Device Manager</strong> 看显卡和声卡（<strong>⚠️ 严格强调：只看不许点 Uninstall！</strong>）。顺便问冷知识：为什么显卡名字也出现在声音栏？<em>（HDMI / DP 线不仅传画面也传声音！）</em></div>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 10 · 互动实验室：Sound 声音与麦克风（29:00 – 31:30）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>先在课件上切换 Output（显示器喇叭 vs 耳机）、点 <code>👏 对麦说话/拍手</code> 看音量条跳动、拖一下 Volume mixer 滑块。</div>
+      <div class="guide-row"><strong>💻 孩子动手：</strong>按 <kbd>Win</kbd>+<kbd>I</kbd> → <strong>System → Sound</strong>，对着自己真实麦克风拍手看测试条跳动，确保 Input 选对设备。</div>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 11 · 互动实验室：Display 与高刷屏 Hz 秘密（31:30 – 34:00）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>用第 3 条轨道的 <code>🔒 锁在 60Hz</code> vs <code>⚡ 解锁高刷上限</code> 对比，直观感受“显卡跑 200 FPS 但显示器锁 60Hz”的差距。</div>
+      <div class="guide-row"><strong>💻 孩子动手：</strong>打开自己电脑的 <strong>Settings → System → Display → Advanced display</strong>，检查 <code>Refresh rate</code> 有没有开到最高档（普通屏上限 60Hz 也属正常）。</div>
+    </section>
+
+    <section class="guide-card">
+      <h3>Slide 12 · Final Boss：4 连电脑急诊室（34:00 – 37:00）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>4 道急诊室抢答题（含代码磁盘 vs 变量内存题），两人各自或合作答对 <strong>4 / 4</strong>，触发底部金色通关横幅进入真机寻宝！</div>
+    </section>
+
+    <section class="guide-card card-accent-green">
+      <h3>Slide 13 · ⭐ 压轴大挑战：去看一台真实的电脑！（37:00 – 40:00）</h3>
+      <div class="guide-row"><strong>🖱️ 操作：</strong>把已经断电放好余电的台式机侧板打开，让两个孩子先摸金属外壳去静电，然后照着屏幕上的 <strong>6 项寻宝清单</strong> 一一在真实机箱里用手指认出来（找齐一个在屏幕上点勾，达成 <strong>6 / 6</strong> 通关）！</div>
+      <div class="guide-row"><strong>⚠️ 安全提醒：</strong>真机只用眼睛找、用手指认，不用拔拆任何零件。</div>
+    </section>
+  </main>
+</body>
+</html>

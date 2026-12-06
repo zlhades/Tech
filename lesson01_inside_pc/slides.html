@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第一课 · 透视你的电脑：硬件、程序与系统实战</title>
+  <link rel="stylesheet" href="../assets/deck.css" />
+  <style>
+    /* Slide 2: PC Interior Explorer */
+    .pc-explorer {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .pc-case-svg {
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .part-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .part-pill-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.16s ease;
+    }
+    .part-pill-btn:hover,
+    .part-pill-btn.selected {
+      color: #ffffff;
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.22);
+    }
+    .part-btn { cursor: pointer; outline: none; transition: all 0.18s ease; }
+    .part-btn:hover rect, .part-btn:focus rect { filter: brightness(1.25); stroke-width: 2.8; }
+    .part-btn.selected rect.part-outline {
+      stroke: #ffffff !important;
+      stroke-width: 3 !important;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
+    }
+    .part-detail {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Slide 3: Plug experiment */
+    .plug-arena {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .desk-box {
+      border-radius: 14px;
+      padding: 13px 15px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 20, 0.75);
+      transition: all 0.35s ease;
+    }
+    .desk-box.powered-off {
+      border-color: rgba(251, 113, 133, 0.55);
+      background: rgba(40, 14, 24, 0.5);
+    }
+    .item-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin: 4px 4px 0 0;
+      font-size: 0.84rem;
+      transition: all 0.35s ease;
+    }
+    .item-chip.wiped {
+      opacity: 0.16;
+      text-decoration: line-through;
+      background: rgba(251, 113, 133, 0.1);
+      border-color: rgba(251, 113, 133, 0.35);
+    }
+
+    /* Slide 4: Code to Hardware Simulator */
+    .code-hw-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.28fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .code-editor {
+      background: #090f1d;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .code-line {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border-left: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .code-line.active-line {
+      background: rgba(56, 189, 248, 0.16);
+      border-left-color: var(--cyan);
+    }
+    .kw { color: #c084fc; }
+    .str { color: #34d399; }
+    .num { color: #fbbf24; }
+    .cmt { color: #64748b; }
+    .hw-zones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .hw-zone {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      transition: all 0.25s ease;
+    }
+    .hw-zone.lit {
+      border-color: var(--emerald);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.24);
+    }
+    .hw-zone.wiped-zone {
+      border-color: rgba(251, 113, 133, 0.55);
+      background: rgba(45, 16, 26, 0.55);
+    }
+    .mini-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      margin: 3px 3px 0 0;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+    }
+
+    /* Slide 5: Loading Flow */
+    .flow-stage {
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 13px 16px;
+    }
+    .flow-nodes {
+      display: grid;
+      grid-template-columns: 1fr 36px 1fr 36px 1fr;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .flow-node {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 9px;
+      text-align: center;
+      transition: all 0.28s ease;
+    }
+    .flow-node.hot {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
+    }
+    .flow-arrow { text-align: center; font-size: 1.35rem; color: var(--text-dim); transition: all 0.25s ease; }
+    .flow-arrow.active { color: var(--emerald); text-shadow: 0 0 12px rgba(52, 211, 153, 0.85); }
+
+    /* Slide 6: Offline Particle Canvas */
+    .particle-box {
+      background: #060a14;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      border-radius: 10px;
+      padding: 8px;
+      margin: 6px 0;
+    }
+    #gpuParticleCanvas {
+      width: 100%;
+      height: 115px;
+      display: block;
+      border-radius: 7px;
+      background: #03060d;
+    }
+
+    /* Slide 7: Bottleneck */
+    .scenario-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fps-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+    }
+
+    /* Slide 8: Translator */
+    .translator-box {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 14px;
+      align-items: center;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .t-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .t-bridge {
+      border-radius: 13px;
+      padding: 14px;
+      text-align: center;
+      border: 2px solid var(--emerald);
+      background: rgba(52, 211, 153, 0.1);
+      transition: all 0.25s ease;
+    }
+    .t-bridge.off {
+      border-color: var(--coral);
+      border-style: dashed;
+      background: rgba(251, 113, 133, 0.1);
+    }
+
+    /* Slide 9: Interactive Mini Device Manager */
+    .dm-window {
+      background: #0a101e;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .dm-titlebar {
+      background: #162238;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-family: var(--font-mono);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .dm-tree {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dm-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: rgba(22, 32, 51, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.88rem;
+      transition: all 0.25s ease;
+    }
+    .dm-item.warn-row {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(66, 32, 6, 0.45);
+    }
+    .dm-item.flash-row {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Slide 10: Interactive Sound Panel */
+    .mic-meter {
+      height: 16px;
+      border-radius: 999px;
+      background: #070b14;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .mic-fill {
+      height: 100%;
+      width: 6%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--amber));
+      transition: width 0.14s ease;
+    }
+    input[type="range"].mixer-slider {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    /* Slide 11: FPS tracks */
+    .fps-track {
+      position: relative;
+      height: 30px;
+      background: rgba(7, 11, 20, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .fps-runner {
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      width: 24px;
+      height: 20px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
+    }
+
+    /* Slide 12: Quiz */
+    .quiz-score-pill {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .er-banner {
+      display: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(52, 211, 153, 0.22), rgba(56, 189, 248, 0.22));
+      border: 1px solid var(--emerald);
+      color: #ecfdf5;
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.94rem;
+      animation: fadeIn 0.25s ease;
+    }
+    .er-banner.show { display: block; }
+
+    /* Slide 13: Real PC Scavenger Hunt */
+    .hunt-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .hunt-item:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+    .hunt-item.found {
+      border-color: var(--emerald);
+      background: rgba(16, 48, 42, 0.65);
+    }
+    .hunt-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--text-dim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+    .hunt-item.found .hunt-check {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+      font-weight: 900;
+    }
+
+    @media (max-width: 860px) {
+      .pc-explorer, .plug-arena, .code-hw-grid, .hw-zones, .translator-box { grid-template-columns: 1fr; }
+      .flow-nodes { grid-template-columns: 1fr; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hud-bar">
+    <div class="hud-left">
+      <a class="hud-brand" href="../index.html">🏠 <span class="brand-text">首页</span></a>
+      <span class="mission-pill">第一课 · 透视你的电脑</span>
+    </div>
+    <div class="hud-right">
+      <button class="timer-pill" id="lessonTimer" type="button">▶ 30:00</button>
+      <button class="hud-btn" id="prevBtn" type="button">← 上一页</button>
+      <span class="slide-counter" id="slideCounter">1 / 13</span>
+      <button class="hud-btn" id="nextBtn" type="button">下一页 →</button>
+      <button class="hud-btn" id="fsBtn" type="button" title="全屏 (F)">⛶ 全屏</button>
+    </div>
+  </header>
+  <div class="hud-progress-track"><div class="hud-progress-fill" id="progressFill"></div></div>
+
+  <main class="deck-stage">
+    <!-- Slide 1: Cover -->
+    <section class="slide active" data-note="⏱️ 00:00-01:30 | 点右上角启动 30 分钟倒计时，按 F 全屏。开场一句话：今天不枯燥背概念，我们要打开电脑黑盒，看懂代码、游戏性能和真实机器！">
+      <div class="slide-header">
+        <span class="slide-tag">LESSON 01 · 计算机基础</span>
+        <span class="slide-tag green">⏱️ 30–40 分钟</span>
+      </div>
+      <div class="slide-body">
+        <div class="cover-layout">
+          <div>
+            <h1 class="cover-title">透视你的电脑<br />硬件 · 程序 · 性能 · 驱动</h1>
+            <p class="slide-subtitle">
+              平时天天玩 Minecraft 和 Roblox，今天带你们彻底搞懂：电脑里谁在干活、写出来的代码和变量住在哪、游戏卡了怎么查！
+            </p>
+            <div class="cover-meta">
+              <span class="meta-chip"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> 任务管理器</span>
+              <span class="meta-chip"><kbd>Win</kbd>+<kbd>←</kbd>/<kbd>→</kbd> 分屏</span>
+              <span class="meta-chip"><kbd>Ctrl</kbd>+<kbd>W</kbd> 关标签</span>
+              <span class="meta-chip"><kbd>Win</kbd>+<kbd>X</kbd> 设备工具箱</span>
+            </div>
+          </div>
+          <div class="card card-accent-cyan" style="padding:18px 20px;">
+            <div style="font-size:2.1rem; margin-bottom:6px; text-align:center;">🖥️💻⚡🔍</div>
+            <h3 style="margin-bottom:10px; text-align:center;">本节课四大通关路线</h3>
+            <ul class="checklist">
+              <li><strong>1. 硬件与断电：</strong>认出 6 大核心零件 + 断电为什么丢数据</li>
+              <li><strong>2. 代码住在哪：</strong>源代码、文件系统、内存变量与图形界面</li>
+              <li><strong>3. 性能与驱动：</strong>压榨 GPU 测 FPS + 互动设备管理器与调音</li>
+              <li><strong>4. 压轴大寻宝：</strong>最后带你打开真实台式机实物核对！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>按键盘 <kbd>→</kbd> 翻页 · 按 <kbd>F</kbd> 全屏 · 按 <kbd>T</kbd> 可切换底部讲师提示</span>
+        <span>1 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 2: Hardware Tour + Foolproof Pills + Port Trap -->
+    <section class="slide" data-note="⏱️ 01:30-06:00 | 讲清 6 大核心零件的厨房/书桌比喻（真机最后再带看）。点上方药丸按钮或 SVG 图形都能切换说明！">
+      <div class="slide-header">
+        <span class="slide-tag">PART 1 · 电脑里面有什么？</span>
+        <span class="slide-tag">01:30 – 06:00</span>
+      </div>
+      <div>
+        <h2 class="slide-title">认识电脑里的 6 位幕后英雄</h2>
+      </div>
+      <div class="slide-body">
+        <div class="pc-explorer">
+          <div class="pc-case-svg">
+            <div class="part-pills" id="partPills">
+              <button class="part-pill-btn selected" data-part="cpu" type="button">🧠 CPU 主厨</button>
+              <button class="part-pill-btn" data-part="gpu" type="button">🎨 GPU 画师团</button>
+              <button class="part-pill-btn" data-part="ram" type="button">📋 RAM 大书桌</button>
+              <button class="part-pill-btn" data-part="ssd" type="button">🗄️ SSD 大仓库</button>
+              <button class="part-pill-btn" data-part="mb" type="button">🛣️ 主板</button>
+              <button class="part-pill-btn" data-part="psu" type="button">⚡ 电源</button>
+            </div>
+            <svg viewBox="0 0 460 260" width="100%" height="205" aria-label="电脑机箱内部示意图">
+              <rect x="8" y="6" width="444" height="248" rx="14" fill="#0b1220" stroke="#334155" stroke-width="3" />
+              <!-- Motherboard -->
+              <g class="part-btn" data-part="mb" role="button" tabindex="0" aria-label="Motherboard 主板">
+                <rect class="part-outline" x="26" y="18" width="302" height="186" rx="8" fill="#132238" stroke="#38bdf8" stroke-width="1.8" />
+                <text x="38" y="38" fill="#7dd3fc" font-size="12" font-family="monospace" font-weight="bold">MOTHERBOARD 主板</text>
+              </g>
+              <!-- CPU -->
+              <g class="part-btn selected" data-part="cpu" role="button" tabindex="0" aria-label="CPU 中央处理器">
+                <rect class="part-outline" x="108" y="50" width="88" height="68" rx="10" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2.5" />
+                <circle cx="152" cy="84" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" />
+                <text x="152" y="88" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">CPU</text>
+              </g>
+              <!-- RAM with solid invisible hitbox covering both sticks & gap -->
+              <g class="part-btn" data-part="ram" role="button" tabindex="0" aria-label="RAM 内存">
+                <rect x="212" y="42" width="54" height="96" fill="rgba(0,0,0,0.01)" stroke="none" />
+                <rect class="part-outline" x="218" y="46" width="16" height="80" rx="3" fill="#14532d" stroke="#34d399" stroke-width="2" />
+                <rect class="part-outline" x="242" y="46" width="16" height="80" rx="3" fill="#14532d" stroke="#34d399" stroke-width="2" />
+                <text x="238" y="140" text-anchor="middle" fill="#6ee7b7" font-size="11" font-family="monospace" font-weight="bold">RAM 内存</text>
+              </g>
+              <!-- GPU -->
+              <g class="part-btn" data-part="gpu" role="button" tabindex="0" aria-label="GPU 显卡">
+                <rect class="part-outline" x="44" y="154" width="238" height="38" rx="7" fill="#3b1d5e" stroke="#a78bfa" stroke-width="2.2" />
+                <circle cx="95" cy="173" r="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" />
+                <circle cx="163" cy="173" r="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" />
+                <circle cx="231" cy="173" r="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" />
+                <text x="163" y="150" text-anchor="middle" fill="#c4b5fd" font-size="11" font-family="monospace" font-weight="bold">GPU 显卡（大风扇）</text>
+              </g>
+              <!-- SSD -->
+              <g class="part-btn" data-part="ssd" role="button" tabindex="0" aria-label="SSD 硬盘">
+                <rect class="part-outline" x="348" y="76" width="88" height="60" rx="6" fill="#422006" stroke="#fbbf24" stroke-width="2" />
+                <text x="392" y="103" text-anchor="middle" fill="#fde68a" font-size="12" font-family="monospace" font-weight="bold">SSD</text>
+                <text x="392" y="121" text-anchor="middle" fill="#fcd34d" font-size="10">硬盘仓库</text>
+              </g>
+              <!-- PSU -->
+              <g class="part-btn" data-part="psu" role="button" tabindex="0" aria-label="PSU 电源">
+                <rect class="part-outline" x="26" y="212" width="180" height="34" rx="6" fill="#3f1523" stroke="#fb7185" stroke-width="2" />
+                <text x="116" y="233" text-anchor="middle" fill="#fecdd3" font-size="12" font-family="monospace" font-weight="bold">PSU 电源（心脏）</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="part-detail" id="partDetail">
+            <div>
+              <span class="slide-tag" id="partTag">BRAIN · 主厨</span>
+              <h3 id="partTitle" style="font-size:1.25rem; margin:8px 0 6px;">CPU（中央处理器）</h3>
+              <p id="partAnalogy" style="font-size:0.92rem; color:var(--text-main); margin-bottom:10px;"></p>
+              <div class="callout" style="margin-bottom:8px; padding:8px 11px; font-size:0.86rem;">
+                <strong>🎮 游戏里干嘛：</strong><span id="partGame"></span>
+              </div>
+              <div class="callout warn" style="padding:8px 11px; font-size:0.86rem;">
+                <strong>👀 最后真机找哪里：</strong><span id="partReal"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout danger" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span><strong>🔌 机箱背面防坑秘密：</strong>显示器线必须插在<strong>下面独立显卡横排接口 ✅</strong>！</span>
+          <span>插在<strong>上面主板竖排区 ❌</strong> = 独立显卡全程摸鱼、白买显卡！</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>点击上方按钮或示意图零件切换卡片 · 记住：主厨 / 画师军团 / 书桌 / 仓库</span>
+        <span>2 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 3: RAM vs SSD + PC Checkup -->
+    <section class="slide" data-note="⏱️ 06:00-09:30 | 先点“突然断电”按钮看 RAM 清空而 SSD 完好；再让两个孩子在自己电脑按 Ctrl+Shift+Esc 查 4 项配置！">
+      <div class="slide-header">
+        <span class="slide-tag coral">⚡ 断电大实验 + 给自己电脑查户口</span>
+        <span class="slide-tag">06:00 – 09:30</span>
+      </div>
+      <div>
+        <h2 class="slide-title">为什么突然断电，没保存的文档没了，Minecraft 存档还在？</h2>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <button class="btn-action danger" id="plugToggleBtn" type="button">🔌 点击模拟：突然断电！</button>
+          <span id="powerStatusText" style="font-family:var(--font-mono); color:var(--emerald); font-weight:700;">● 供电正常 (POWER ON)</span>
+        </div>
+
+        <div class="plug-arena">
+          <div class="desk-box" id="ramBox">
+            <h4 style="margin:0 0 4px; color:var(--emerald);">📋 RAM 内存 = 大书桌（极快但断电秒空）</h4>
+            <div id="ramItems">
+              <span class="item-chip">⛏️ 运行中的 Minecraft</span>
+              <span class="item-chip">📝 未 Ctrl+S 的作业</span>
+              <span class="item-chip">🌐 打开的 8 个网页</span>
+            </div>
+          </div>
+          <div class="desk-box" id="ssdBox">
+            <h4 style="margin:0 0 4px; color:var(--amber);">🗄️ SSD 硬盘/磁盘 = 大仓库（断电永远记住）</h4>
+            <div>
+              <span class="item-chip" style="border-color:rgba(251,191,36,0.45); background:rgba(251,191,36,0.12);">🪟 Windows 系统</span>
+              <span class="item-chip" style="border-color:rgba(251,191,36,0.45); background:rgba(251,191,36,0.12);">🏰 MC 城堡存档</span>
+              <span class="item-chip" style="border-color:rgba(251,191,36,0.45); background:rgba(251,191,36,0.12);">📸 游戏截图</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-accent-cyan" style="padding:12px 16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span><strong>🕵️ 30 秒查户口：</strong>按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → 点 <strong>Performance</strong>，互报 4 项配置：</span>
+            <span style="font-family:var(--font-mono); font-size:0.86rem; color:var(--cyan);">1. CPU Cores &nbsp;|&nbsp; 2. Memory GB &nbsp;|&nbsp; 3. SSD/HDD &nbsp;|&nbsp; 4. GPU 0 / GPU 1</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>按 Ctrl+S 的本质：把东西从“健忘的书桌(RAM)”抄一份进“永久的仓库(SSD)”！</span>
+        <span>3 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 4: NEW — How Code, Filesystem, Variables & GUI Live Inside Hardware -->
+    <section class="slide" data-note="⏱️ 09:30-14:00 | 重点新增！依次点 1→2→3→4 四个按钮，让孩子亲眼看懂：源代码和文件系统存在磁盘(SSD)，运行后的变量(如 hp)住在内存(RAM)，CPU 算逻辑，GPU 把结果画成界面！">
+      <div class="slide-header">
+        <span class="slide-tag violet">PART 2 · 程序、变量与界面到底“住”在哪？</span>
+        <span class="slide-tag">09:30 – 14:00</span>
+      </div>
+      <div>
+        <h2 class="slide-title">写一段小游戏代码时，硬件们分别在管什么？</h2>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action active-pill code-step-btn" data-cstep="save" type="button">1️⃣ 写完保存 (存入磁盘)</button>
+          <button class="btn-action secondary code-step-btn" data-cstep="run" type="button">2️⃣ 双击运行 (装进内存)</button>
+          <button class="btn-action secondary code-step-btn" data-cstep="hit" type="button">3️⃣ 踩到苦力怕！(变量变化+重画UI)</button>
+          <button class="btn-action danger code-step-btn" data-cstep="crash" type="button">4️⃣ 没保存突然断电！</button>
+        </div>
+
+        <div class="code-hw-grid">
+          <div class="code-editor">
+            <div>
+              <div style="color:var(--text-muted); font-size:0.76rem; margin-bottom:6px; border-bottom:1px solid rgba(148,163,184,0.2); padding-bottom:4px;">
+                📄 C:\Games\game.py （源代码文件）
+              </div>
+              <div class="code-line active-line" id="cl1"><span class="cmt"># 小游戏源代码</span></div>
+              <div class="code-line" id="cl2">hp = <span class="num">100</span> &nbsp;&nbsp;&nbsp;<span class="cmt"># 血量变量</span></div>
+              <div class="code-line" id="cl3">coins = <span class="num">50</span> &nbsp;<span class="cmt"># 金币变量</span></div>
+              <div class="code-line" id="cl4"><span class="kw">if</span> hit_creeper:</div>
+              <div class="code-line" id="cl5">&nbsp;&nbsp;hp = hp - <span class="num">40</span></div>
+              <div class="code-line" id="cl6">draw_ui(hp, coins) <span class="cmt"># 画界面</span></div>
+            </div>
+            <div id="codeExplainBar" class="callout" style="padding:8px 10px; font-size:0.82rem; font-family:var(--font-sans);">
+              刚写好代码并按下保存：源代码静静躺在磁盘的文件系统里，还没开始运行！
+            </div>
+          </div>
+
+          <div class="hw-zones">
+            <div class="hw-zone lit" id="zoneDisk">
+              <strong style="color:var(--amber); font-size:0.9rem;">🗄️ 磁盘 / 文件系统 (SSD)</strong>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin:2px 0 6px;">存源代码、图片素材、存档文件（断电不丢）</p>
+              <div id="zoneDiskItems">
+                <span class="mini-badge">📁 C:\Games\</span>
+                <span class="mini-badge" style="border-color:rgba(251,191,36,0.5);">📄 game.py (源代码)</span>
+                <span class="mini-badge">🖼️ steve.png</span>
+              </div>
+            </div>
+
+            <div class="hw-zone" id="zoneRam">
+              <strong style="color:var(--emerald); font-size:0.9rem;">📋 内存 (RAM) 变量区</strong>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin:2px 0 6px;">程序跑起来后，变量和临时状态住在这里！</p>
+              <div id="zoneRamItems">
+                <span class="mini-badge" style="color:var(--text-dim);">（尚未运行，内存里还没有这个游戏）</span>
+              </div>
+            </div>
+
+            <div class="hw-zone" id="zoneCpu">
+              <strong style="color:var(--cyan); font-size:0.9rem;">🧠 CPU 主厨（算逻辑）</strong>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin:2px 0 6px;">读内存里的变量，一条条执行 if / 加减法</p>
+              <div id="zoneCpuText" style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-dim);">空闲待命中…</div>
+            </div>
+
+            <div class="hw-zone" id="zoneGpu">
+              <strong style="color:var(--violet); font-size:0.9rem;">🎨 GPU 显卡（图形界面 UI）</strong>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin:2px 0 6px;">把内存里的血量/金币画成你在屏幕上看到的界面</p>
+              <div id="zoneGpuScreen" style="font-size:0.88rem; padding:6px 8px; border-radius:8px; background:#070b14; border:1px solid rgba(148,163,184,0.2);">
+                ⬛ 黑屏（游戏未启动）
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>记住这句核心原理：<strong>源代码与文件系统住磁盘，运行时的程序和变量住内存，图形界面靠显卡画上屏幕！</strong></span>
+        <span>4 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: Loading Data Flow + Split Screen -->
+    <section class="slide" data-note="⏱️ 14:00-17:00 | 点击“启动 Minecraft 世界”演示 Loading 本质（从 SSD 仓库搬进 RAM 书桌），同时让两人用 Win+← 和 Win+→ 把电脑左右分屏！">
+      <div class="slide-header">
+        <span class="slide-tag green">PART 3 · 透视电脑心跳与性能实验室</span>
+        <span class="slide-tag">14:00 – 17:00</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Loading 进度条的真相 + Windows 一秒分屏</h2>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <button class="btn-action" id="simLoadBtn" type="button">▶ 点击模拟：启动 Minecraft 世界</button>
+          <button class="btn-action secondary" id="simResetBtn" type="button">↺ 重置</button>
+          <span id="simStageText" style="font-family:var(--font-mono); color:var(--cyan); font-weight:700;">待机中：世界数据躺在 SSD 仓库里</span>
+        </div>
+
+        <div class="flow-stage">
+          <div class="flow-nodes">
+            <div class="flow-node" id="nodeSsd">🗄️ <strong>1. SSD 仓库</strong><div style="font-size:0.78rem; color:var(--text-muted);">存着地图和代码文件</div></div>
+            <div class="flow-arrow" id="arrow1">➜</div>
+            <div class="flow-node" id="nodeRam">📋 <strong>2. RAM 书桌</strong><div style="font-size:0.78rem; color:var(--text-muted);">摊开地图与游戏变量</div></div>
+            <div class="flow-arrow" id="arrow2">➜</div>
+            <div class="flow-node" id="nodeGpu">🎨 <strong>3. CPU + GPU</strong><div style="font-size:0.78rem; color:var(--text-muted);">算逻辑 + 渲染画面</div></div>
+          </div>
+          <div class="meter-row"><span class="meter-label" style="color:var(--amber);">Disk (SSD)</span><div class="meter-track"><div class="meter-fill" id="simDiskBar" style="width:2%;"></div></div><span class="meter-val" id="simDiskVal">2%</span></div>
+          <div class="meter-row"><span class="meter-label" style="color:var(--emerald);">Memory (RAM)</span><div class="meter-track"><div class="meter-fill" id="simRamBar" style="width:28%;"></div></div><span class="meter-val" id="simRamVal">28%</span></div>
+          <div class="meter-row" style="margin-bottom:0;"><span class="meter-label" style="color:var(--violet);">CPU + GPU</span><div class="meter-track"><div class="meter-fill" id="simGpuBar" style="width:6%;"></div></div><span class="meter-val" id="simGpuVal">6%</span></div>
+        </div>
+
+        <div class="callout" style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:10px;">
+          <span><strong>🪟 动手搭实验台：</strong>左屏 Task Manager → 按 <kbd>Win</kbd>+<kbd>←</kbd></span>
+          <span>右屏浏览器/游戏 → 按 <kbd>Win</kbd>+<kbd>→</kbd></span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Loading = 从仓库往书桌搬砖；进地图后，仓库几乎掉回 0%！</span>
+        <span>5 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 6: 3 Rapid Stress Tests + Built-in Offline Particle Stress Tester -->
+    <section class="slide" data-note="⏱️ 17:00-22:00 | 3个真实实验！实验2直接点卡片里的 500/3000/12000 粒子离线测试（有网也可点 WebGL 鱼缸），看 FPS 掉下来；实验3教 Ctrl+W 狂关标签！">
+      <div class="slide-header">
+        <span class="slide-tag amber">🔥 三连真实压力实验（右屏折腾，左屏监控）</span>
+        <span class="slide-tag">17:00 – 22:00</span>
+      </div>
+      <div>
+        <h2 class="slide-title">在你的电脑上，亲手把显卡和内存逼到极限！</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card card-accent-amber">
+            <h4>1️⃣ 抓包 Loading</h4>
+            <p style="margin-bottom:8px;">右屏启动 Minecraft 或 Roblox 进一个地图：</p>
+            <ul class="checklist">
+              <li>👀 加载时 <strong>Disk</strong> 突然冲高</li>
+              <li>👀 进地图站定后 <strong>Disk 掉回 ~0%</strong>，<strong>Memory</strong> 留在高位！</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent-violet">
+            <h4>2️⃣ 粒子压榨测 FPS</h4>
+            <div class="particle-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; font-family:var(--font-mono); font-size:0.78rem;">
+                <span id="pCountLabel" style="color:var(--cyan);">粒子：500</span>
+                <span id="pFpsLabel" style="color:var(--emerald); font-weight:700;">60 FPS</span>
+              </div>
+              <canvas id="gpuParticleCanvas" width="280" height="115"></canvas>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:6px;">
+              <button class="btn-action active-pill p-btn" data-p="500" type="button" style="padding:4px 9px; font-size:0.76rem;">500</button>
+              <button class="btn-action secondary p-btn" data-p="3500" type="button" style="padding:4px 9px; font-size:0.76rem;">3,500</button>
+              <button class="btn-action secondary p-btn" data-p="12000" type="button" style="padding:4px 9px; font-size:0.76rem;">12,000 🔥</button>
+            </div>
+            <p style="font-size:0.78rem;">有网也可试：<a href="https://webglsamples.org/aquarium/aquarium.html" target="_blank" rel="noopener noreferrer">WebGL 3 万条鱼 ↗</a></p>
+          </div>
+
+          <div class="card card-accent-green">
+            <h4>3️⃣ 塞满大书桌（RAM）</h4>
+            <p style="margin-bottom:8px;">记住当前 Memory GB，在右屏一口气连开 <strong>10 个网页/视频标签</strong>：</p>
+            <ul class="checklist">
+              <li>📈 看左屏 Memory 涨了多少 GB？</li>
+              <li>⚡ 用快捷键连按狂关标签看内存回落：</li>
+            </ul>
+            <div style="text-align:center; margin-top:8px;"><kbd>Ctrl</kbd> + <kbd>W</kbd> 一键关标签</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>FPS（Frames Per Second）= 显卡每秒画多少张图；粒子太多画不过来就掉帧！</span>
+        <span>6 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 7: Bottleneck Simulator + Self-contained FPS vs Ping Reveal -->
+    <section class="slide" data-note="⏱️ 22:00-24:30 | 切换 4 个场景，强调：哪条柱子顶到 90-100% 变红谁就是瓶颈（Bottleneck）。最后用底部翻牌分清本地卡（FPS低）和网卡（Ping高）。">
+      <div class="slide-header">
+        <span class="slide-tag coral">🩺 互动诊断台：找出 Bottleneck（性能瓶颈）</span>
+        <span class="slide-tag">22:00 – 24:30</span>
+      </div>
+      <div>
+        <h2 class="slide-title">点一下不同场景：打游戏卡顿时，谁在拖后腿？</h2>
+      </div>
+      <div class="slide-body">
+        <div class="scenario-tabs">
+          <button class="btn-action active-pill" data-scene="chill" type="button">🌿 普通看网页</button>
+          <button class="btn-action secondary" data-scene="shaders" type="button">✨ MC 超高光影</button>
+          <button class="btn-action secondary" data-scene="tabs" type="button">🌐 45 个网页 + 游戏</button>
+          <button class="btn-action secondary" data-scene="loading" type="button">⏳ 刚进超大存档</button>
+        </div>
+
+        <div class="card" style="padding:12px 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div>
+              <strong id="bnTitle" style="font-size:1.05rem;">场景：普通看网页</strong>
+              <div id="bnDesc" style="color:var(--text-muted); font-size:0.86rem;">所有零件都很轻松。</div>
+            </div>
+            <div class="fps-badge"><span style="color:var(--text-muted); font-size:0.8rem;">帧率</span><strong id="bnFps" style="font-size:1.15rem; color:var(--emerald);">60 FPS</strong></div>
+          </div>
+          <div class="meter-row"><span class="meter-label">CPU 主厨</span><div class="meter-track"><div class="meter-fill" id="bnCpuBar"></div></div><span class="meter-val" id="bnCpuVal">12%</span></div>
+          <div class="meter-row"><span class="meter-label">GPU 画师团</span><div class="meter-track"><div class="meter-fill" id="bnGpuBar"></div></div><span class="meter-val" id="bnGpuVal">8%</span></div>
+          <div class="meter-row"><span class="meter-label">RAM 书桌</span><div class="meter-track"><div class="meter-fill" id="bnRamBar"></div></div><span class="meter-val" id="bnRamVal">35%</span></div>
+          <div class="meter-row" style="margin-bottom:0;"><span class="meter-label">Disk 仓库</span><div class="meter-track"><div class="meter-fill" id="bnDiskBar"></div></div><span class="meter-val" id="bnDiskVal">2%</span></div>
+        </div>
+
+        <div class="reveal-card" style="padding:10px 14px;">
+          <div class="reveal-prompt" style="margin-bottom:5px; font-size:0.94rem;">🤔 思考题：如果 4 条线全都才 20% 很轻松，但联机时对手一直在“瞬移”，那是谁的锅？</div>
+          <div class="reveal-cover">🤫 先猜再翻牌！</div>
+          <div class="reveal-answer"><strong>是网络延迟（Ping）太高！</strong>记住分清两件事：<strong>本地画面卡 = 硬件 FPS 低</strong>；<strong>人物瞬移 = 网络 Ping 高</strong>（数据包堵在路上了）。</div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>木桶效应：哪条线最先顶到 90%–100% 变红，它就是当前的瓶颈！</span>
+        <span>7 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 8: Driver = Translator Simulator -->
+    <section class="slide" data-note="⏱️ 24:30-26:30 | 点 3 条指令对比“驱动在岗 vs 驱动罢工”，顺带解释为什么新鼠标插上 USB 3 秒就能用（Plug & Play）。">
+      <div class="slide-header">
+        <span class="slide-tag violet">🗣️ 什么是驱动（Driver）？</span>
+        <span class="slide-tag">24:30 – 26:30</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Windows 是怎么听懂千奇百怪硬件的“方言”的？</h2>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn-action" id="driverToggleBtn" type="button">🟢 当前状态：驱动翻译官在岗（点我模拟罢工）</button>
+          <button class="btn-action secondary cmd-btn" data-cmd="sound" type="button">🔊 播放爆炸声</button>
+          <button class="btn-action secondary cmd-btn" data-cmd="gpu" type="button">🎨 渲染 3D 画面</button>
+          <button class="btn-action secondary cmd-btn" data-cmd="mic" type="button">🎤 读取麦克风</button>
+        </div>
+
+        <div class="translator-box">
+          <div class="t-panel">
+            <div style="font-size:1.5rem;">🪟</div>
+            <strong>Windows 系统</strong>
+            <div id="winCmdText" style="font-size:0.84rem; color:var(--cyan); margin-top:6px;">准备发出标准指令…</div>
+          </div>
+          <div class="t-bridge" id="driverBridge">
+            <div style="font-size:1.4rem;" id="bridgeIcon">🧑‍💼💬</div>
+            <strong id="bridgeTitle">Driver 驱动程序（同声传译）</strong>
+            <div id="bridgeStatus" style="font-size:0.84rem; margin-top:6px;">点击上方任意一条指令试试看！</div>
+          </div>
+          <div class="t-panel">
+            <div style="font-size:1.5rem;">🎛️</div>
+            <strong>显卡 / 声卡硬件</strong>
+            <div id="hwResultText" style="font-size:0.84rem; color:var(--emerald); margin-top:6px;">等待信号中…</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>⚡ 即插即用（Plug &amp; Play）：</strong>新鼠标插上 USB 3 秒就能动，是因为它会先自报身份证号，Windows 自动帮它分配一个通用翻译官！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>没装显卡驱动 = 翻译官罢工 → 图标巨大模糊、游戏打不开！</span>
+        <span>8 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 9: UPGRADED Interactive Mini Windows Device Manager -->
+    <section class="slide" data-note="⏱️ 26:30-29:00 | 互动设备管理器！先点这里面的“更新驱动”修复黄色感叹号显卡，再点“模拟插拔 USB”，然后让他们按 Win+X 去真电脑上看一看（千万别点卸载！）。">
+      <div class="slide-header">
+        <span class="slide-tag amber">🛠️ 互动实验室：Device Manager（设备管理器）</span>
+        <span class="slide-tag">26:30 – 29:00</span>
+      </div>
+      <div>
+        <h2 class="slide-title">按 <kbd>Win</kbd>+<kbd>X</kbd> 打开硬件花名册：帮这台“生病”的电脑修好显卡！</h2>
+      </div>
+      <div class="slide-body">
+        <div class="dm-window">
+          <div class="dm-titlebar">
+            <span>🛠️ Device Manager (模拟实验台)</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-action secondary" id="dmUsbBtn" type="button" style="padding:4px 10px; font-size:0.78rem;">🔌 模拟插拔 USB 鼠标</button>
+              <button class="btn-action secondary" id="dmResetBtn" type="button" style="padding:4px 10px; font-size:0.78rem;">↺ 重置</button>
+            </div>
+          </div>
+          <div class="dm-tree">
+            <div class="dm-item warn-row" id="dmGpuRow">
+              <div>
+                <strong>🎨 Display adapters（显卡）</strong><br />
+                <span id="dmGpuName" style="font-family:var(--font-mono); color:var(--amber);">⚠️ Standard VGA Graphics Adapter（驱动缺失 · 屏幕糊成马赛克）</span>
+              </div>
+              <button class="btn-action" id="dmFixBtn" type="button" style="padding:5px 12px; font-size:0.8rem;">🔧 右键 → 更新驱动</button>
+            </div>
+
+            <div class="dm-item">
+              <div>
+                <strong>🔊 Sound, video and game controllers（声卡）</strong><br />
+                <span style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-muted);">Realtek Audio &nbsp;+&nbsp; NVIDIA High Definition Audio <em style="color:var(--cyan);">（💡 HDMI/DP 线不仅传画面也传声音！）</em></span>
+              </div>
+            </div>
+
+            <div class="dm-item" id="dmUsbRow">
+              <div>
+                <strong>🖱️ Mice and other pointing devices（鼠标）</strong><br />
+                <span id="dmUsbText" style="font-family:var(--font-mono); font-size:0.82rem; color:var(--emerald);">● HID-compliant mouse（即插即用已连接）</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout danger" style="text-align:center;">
+          <strong>⚠️ 真实电脑铁规矩：</strong>按 <kbd>Win</kbd>+<kbd>X</kbd> → Device Manager 后，<strong>只看不拆！千万不要点 Uninstall（卸载）！</strong>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>看到黄色 ⚠️ 感叹号 = 这个硬件的翻译官生病或失踪了！</span>
+        <span>9 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 10: UPGRADED Interactive Sound & Volume Mixer -->
+    <section class="slide" data-note="⏱️ 29:00-31:30 | 先在课件上切换输出设备、点击“对麦拍手说话”、拖动音量合成器滑块，然后让孩子去自己电脑 Win+I → System → Sound 里实际测一次麦克风！">
+      <div class="slide-header">
+        <span class="slide-tag green">🎧 互动实验室：Sound（声音与麦克风）</span>
+        <span class="slide-tag">29:00 – 31:30</span>
+      </div>
+      <div>
+        <h2 class="slide-title"><kbd>Win</kbd>+<kbd>I</kbd> → System → Sound：10 秒治好“队友听不见我”</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card card-accent-cyan">
+            <h4>🔈 Output（输出 = 你听）</h4>
+            <p style="margin-bottom:8px;">点一下切换声音从哪出来：</p>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button class="btn-action secondary out-btn" data-out="monitor" type="button" style="font-size:0.8rem;">🖥️ 显示器自带喇叭（选错了！）</button>
+              <button class="btn-action active-pill out-btn" data-out="headset" type="button" style="font-size:0.8rem;">🎧 电竞耳机（正确）</button>
+            </div>
+            <div id="outFeedback" style="font-size:0.82rem; color:var(--emerald); margin-top:8px;">✅ 声音正清晰传入耳机！</div>
+          </div>
+
+          <div class="card card-accent-green">
+            <h4>🎤 Input（输入 = 你说）</h4>
+            <p style="margin-bottom:6px;">真机里对着麦拍手，看这条跳不跳：</p>
+            <button class="btn-action" id="micTestBtn" type="button" style="width:100%; font-size:0.82rem;">👏 点击模拟：对麦说话 / 拍手</button>
+            <div class="mic-meter"><div class="mic-fill" id="micFillBar"></div></div>
+            <div id="micStatusText" style="font-size:0.8rem; color:var(--text-muted);">等待测试收音信号…</div>
+          </div>
+
+          <div class="card card-accent-amber">
+            <h4>🎚️ Volume mixer（音量合成器）</h4>
+            <p style="margin-bottom:8px;">拖动滑块分软件单独调音量：</p>
+            <div style="font-size:0.82rem; margin-bottom:6px;">
+              <div style="display:flex; justify-content:space-between;"><span>⛏️ Minecraft</span><strong id="mcVolVal">30%</strong></div>
+              <input class="mixer-slider" id="mcVolSlider" type="range" min="0" max="100" value="30" />
+            </div>
+            <div style="font-size:0.82rem;">
+              <div style="display:flex; justify-content:space-between;"><span>💬 语音连麦</span><strong id="voiceVolVal">100%</strong></div>
+              <input class="mixer-slider" id="voiceVolSlider" type="range" min="0" max="100" value="100" />
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="text-align:center;">
+          <strong>口诀：</strong>自己听不见查 <strong>Output</strong>，队友听不见查 <strong>Input</strong>！现在去自己电脑对着麦试一下！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>快捷键 <kbd>Win</kbd> + <kbd>I</kbd> 秒开 Windows Settings！</span>
+        <span>10 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 11: UPGRADED Interactive Display & Refresh Rate Cap Demo -->
+    <section class="slide" data-note="⏱️ 31:30-34:00 | 用第3条轨道的 60Hz vs 144Hz 开关让孩子直观看到“游戏跑 200 FPS 但显示器锁 60Hz 的区别”，然后一起检查自己电脑的 Advanced display！">
+      <div class="slide-header">
+        <span class="slide-tag violet">🖥️ 互动实验室：Display 与高刷屏秘密</span>
+        <span class="slide-tag">31:30 – 34:00</span>
+      </div>
+      <div>
+        <h2 class="slide-title">Settings → System → Display：别让显示器偷懒锁在 60Hz！</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-accent-cyan">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              <h4 style="margin:0;">👁️ 实时刷新率对比实验</h4>
+              <button class="btn-action secondary" id="hzPauseBtn" type="button" style="padding:3px 10px; font-size:0.76rem;">⏸ 暂停对比</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:10px;">
+              <div>
+                <div style="font-size:0.76rem; font-family:var(--font-mono); color:var(--coral);">15 FPS（卡成连环画）</div>
+                <div class="fps-track"><div class="fps-runner" id="runner15" style="background:var(--coral);"></div></div>
+              </div>
+              <div>
+                <div style="font-size:0.76rem; font-family:var(--font-mono); color:var(--amber);">30 FPS（能玩但有拖影）</div>
+                <div class="fps-track"><div class="fps-runner" id="runner30" style="background:var(--amber);"></div></div>
+              </div>
+              <div>
+                <div style="font-size:0.76rem; font-family:var(--font-mono); color:var(--emerald);" id="hzTopLabel">游戏 200 FPS · 显示器目前锁在：60Hz（略顿）</div>
+                <div class="fps-track"><div class="fps-runner" id="runnerTop"></div></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-action active-pill hz-mode-btn" data-hz="60" type="button" style="font-size:0.78rem; padding:5px 10px;">🔒 锁在 60Hz（常见默认坑）</button>
+              <button class="btn-action secondary hz-mode-btn" data-hz="144" type="button" style="font-size:0.78rem; padding:5px 10px;">⚡ 解锁高刷上限（丝滑！）</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="card card-accent-violet card-compact">
+              <h4>📐 Resolution &amp; Scale</h4>
+              <p><strong>Resolution</strong>（如 <code>1920×1080</code>）决定像素网格总数；<strong>Scale</strong> 只放大系统字和图标，不影响游戏画质。</p>
+            </div>
+            <div class="card card-accent-green card-compact">
+              <h4>⚡ Advanced display → Refresh rate (Hz)</h4>
+              <p><strong>FPS</strong> = 显卡每秒画几张；<strong>Hz</strong> = 显示器每秒能闪几次！买了高刷电竞屏如果忘了在这里调高，显卡白努力！</p>
+            </div>
+            <div class="callout warn" style="font-size:0.84rem;">
+              <strong>💻 现在就检查：</strong>去你电脑的 <code>Display → Advanced display</code> 看看最高能选多少 Hz？
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>普通办公/笔记本屏幕上限常为 60Hz；高刷电竞屏记得切到 120Hz / 144Hz+！</span>
+        <span>11 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 12: Final Boss 4-Case Quiz (Zero Overflow) -->
+    <section class="slide" data-note="⏱️ 34:00-37:00 | 终极 Boss 战：4 道急诊室抢答题（包含今天新讲的代码与变量题！），冲刺 4/4 解锁金色通关横幅！">
+      <div class="slide-header">
+        <span class="slide-tag coral">🚑 FINAL BOSS · 4 连电脑急诊室</span>
+        <span class="quiz-score-pill" id="erScorePill">诊断正确：0 / 4</span>
+      </div>
+      <div>
+        <h2 class="slide-title">4 位玩家发来求救——挑战 4 / 4 满分毕业！</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="gap:10px;">
+          <div class="card card-compact card-accent-amber quiz-group" data-qid="q1">
+            <h4>病例 1：代码写好了，突然断电谁还在？</h4>
+            <p>保存好的 <code>game.py</code> 源代码 vs 正在运行里的血量 <code>hp = 80</code>：</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true" data-msg="✅ 满分！源代码存在磁盘(SSD)安全，运行变量住内存(RAM)被清空！">A. game.py 还在磁盘里，变量 hp=80 没了</button>
+              <button class="quiz-option" data-correct="false" data-msg="❌ 磁盘(SSD)里的文件断电不会丢失哦！">B. 两个一起全部清空</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="card card-compact card-accent-cyan quiz-group" data-qid="q2">
+            <h4>病例 2：耳机能听声音，队友却听不见我！</h4>
+            <p>打游戏连麦别人听不见你说话，第一步去哪排查？</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false" data-msg="❌ Output 只管你听不管你说！">A. Settings → Sound → Output</button>
+              <button class="quiz-option" data-correct="true" data-msg="✅ 精准！看 Input 选对麦没、对着麦拍手条跳不跳！">B. Settings → Sound → Input（输入）</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="card card-compact card-accent-violet quiz-group" data-qid="q3">
+            <h4>病例 3：刚装好新显卡，桌面字巨大且模糊</h4>
+            <p>游戏一开就报错闪退，设备管理器里甚至带黄色感叹号，缺啥？</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="false" data-msg="❌ 刚开机糊屏不是内存不够哦。">A. RAM 内存太小</button>
+              <button class="quiz-option" data-correct="true" data-msg="✅ 正确！缺少显卡驱动（翻译官还没上岗）！">B. 没安装显卡驱动（Driver）</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="card card-compact card-accent-green quiz-group" data-qid="q4">
+            <h4>病例 4：144Hz 电竞屏感觉只有 60 帧</h4>
+            <p>游戏 FPS 显示 200+，但眼睛看着不够丝滑，去哪改？</p>
+            <div class="quiz-options">
+              <button class="quiz-option" data-correct="true" data-msg="✅ 搞定！进 Advanced display 调高 Refresh rate！">A. Display → Advanced display</button>
+              <button class="quiz-option" data-correct="false" data-msg="❌ 音量合成器不管刷新率哦。">B. Volume mixer</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+
+        <div class="er-banner" id="erWinBanner">
+          🏆 4 / 4 全对通关！你们正式解锁隐藏终极任务——点击下一页，去看一台真正的电脑！
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>4 / 4 满分即可前往最后一关真机大寻宝！</span>
+        <span>12 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 13: GRAND FINALE — Real Desktop PC Scavenger Hunt -->
+    <section class="slide" data-note="⏱️ 37:00-40:00 | 压轴大高潮！打开提前准备好的真台式机侧板（确认已断电），让两个孩子把今天学到的全部零件和代码栖息地一一指出来、每找到一个在屏幕上点勾！">
+      <div class="slide-header">
+        <span class="slide-tag green">🔍 压轴大挑战 · 去看一台真实的电脑！</span>
+        <span class="quiz-score-pill" id="huntScorePill">真机已找到：0 / 6</span>
+      </div>
+      <div>
+        <h2 class="slide-title">合上屏幕理论，现在把真机打开——找到这 6 样东西就通关！</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="gap:10px;">
+          <div class="hunt-item" data-hunt="1">
+            <span class="hunt-check"></span>
+            <div><strong>1. 先摸金属外壳去静电，认出主板 &amp; 底部电源（PSU）</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">电脑的高速公路和供电心脏</span></div>
+          </div>
+          <div class="hunt-item" data-hunt="2">
+            <span class="hunt-check"></span>
+            <div><strong>2. 找到散热风扇底下的 CPU（主厨）</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">以后代码里所有的 if 和计算都是它来算</span></div>
+          </div>
+          <div class="hunt-item" data-hunt="3">
+            <span class="hunt-check"></span>
+            <div><strong>3. 找到插在旁边细长条的 RAM（内存）</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">程序跑起来后，所有变量（血量/金币）的家</span></div>
+          </div>
+          <div class="hunt-item" data-hunt="4">
+            <span class="hunt-check"></span>
+            <div><strong>4. 找到横插着带大风扇的 GPU（显卡）</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">把图形界面和 3D 方块画上屏幕的画师军团</span></div>
+          </div>
+          <div class="hunt-item" data-hunt="5">
+            <span class="hunt-check"></span>
+            <div><strong>5. 找到 SSD 固态硬盘（大仓库）</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">文件系统、源代码和 Minecraft 存档断电不丢的家</span></div>
+          </div>
+          <div class="hunt-item" data-hunt="6">
+            <span class="hunt-check"></span>
+            <div><strong>6. 绕到机箱背后，指认显示器线插哪一排！</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">独立显卡横排 ✅ vs 主板竖排 ❌</span></div>
+          </div>
+        </div>
+
+        <div class="callout success" id="huntWinBanner" style="display:none; text-align:center; font-weight:700;">
+          🎉 6 / 6 全部找到！恭喜顺利完成第一课真机探索！
+        </div>
+
+        <div class="callout" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span><strong>🔑 带走的 4 把快捷键钥匙：</strong><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> · <kbd>Win</kbd>+<kbd>←/→</kbd> · <kbd>Ctrl</kbd>+<kbd>W</kbd> · <kbd>Win</kbd>+<kbd>X</kbd></span>
+          <a href="../index.html">🏠 返回课程首页</a>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>安全第一：真机已断电，今天只用眼睛找、用手指认，不用拔拆零件！</span>
+        <span>13 / 13</span>
+      </div>
+    </section>
+  </main>
+
+  <aside class="teacher-cue-drawer" id="teacherCueDrawer">
+    <div class="teacher-cue-title">🤫 讲师提示（按 T 键隐藏）</div>
+    <div id="teacherCueText"></div>
+  </aside>
+
+  <script src="../assets/deck.js"></script>
+  <script>
+    (function () {
+      // Slide 2: PC Interior Explorer (SVG + Pill buttons synced)
+      var partsData = {
+        cpu: {
+          tag: "BRAIN · 主厨",
+          title: "CPU（中央处理器）",
+          analogy: "厨房里的顶级主厨：非常聪明、什么代码逻辑都会算，但一次只能专心做几道菜。",
+          game: "算 Minecraft 里僵尸怎么追你、红石电路触发、程序里的加减法和 if 判断。",
+          real: "压在机箱上半部分大风扇/散热器底下的方芯片就是它。"
+        },
+        gpu: {
+          tag: "ARTISTS · 画师军团",
+          title: "GPU（独立显卡）",
+          analogy: "几千个小画师组成的军团：单个没主厨聪明，但能一瞬间同时画好几百万个像素点！",
+          game: "把 3D 方块、光影（Shaders）和程序的图形界面画成屏幕画面，直接决定 FPS 顺不顺滑。",
+          real: "横插在主板上最大块、自带 2–3 个大风扇的长方形硬件。"
+        },
+        ram: {
+          tag: "DESK · 大书桌",
+          title: "RAM（运行内存）",
+          analogy: "主厨面前的超级大书桌：速度飞快，程序运行时的变量和画面都摊在这里，但断电就清空。",
+          game: "装太多 Minecraft Mod 闪退，或者开 30 个网页再进游戏卡死，通常就是书桌塞满了。",
+          real: "紧挨着 CPU 旁边竖着插的 1–4 根细长条（有些还带 RGB 炫彩灯）。"
+        },
+        ssd: {
+          tag: "WAREHOUSE · 大仓库",
+          title: "SSD（固态硬盘/磁盘）",
+          analogy: "旁边的巨大书架/仓库：空间大、断电不丢东西，文件系统、源代码和游戏全存在这！",
+          game: "存放 Windows 系统、写好的代码文件、城堡存档。Loading 条就是在把数据从仓库搬上书桌！",
+          real: "贴在主板上的小口香糖条（M.2 SSD），或连着数据线的小盒子。"
+        },
+        mb: {
+          tag: "HIGHWAY · 高速公路",
+          title: "Motherboard（主板）",
+          analogy: "连接全城的高速公路与神经网络，让 CPU、显卡、内存和硬盘能高速对话。",
+          game: "没有它所有零件都是孤岛；机箱背后那一排 USB 接口也长在它身上。",
+          real: "机箱里占最大面积的那一整块电路板。"
+        },
+        psu: {
+          tag: "HEART · 供电心脏",
+          title: "PSU（电源）",
+          analogy: "电脑的心脏：把墙上高压电变成零件能安全使用的温和直流电。",
+          game: "显卡越强越耗电，心脏够有力电脑才不会打游戏打到一半黑屏重启。",
+          real: "藏在机箱最底部角落的铁盒子，伸出一大捆粗电线。"
+        }
+      };
+
+      var svgBtns = document.querySelectorAll(".part-btn");
+      var pillBtns = document.querySelectorAll(".part-pill-btn");
+      var tagEl = document.getElementById("partTag");
+      var titleEl = document.getElementById("partTitle");
+      var analogyEl = document.getElementById("partAnalogy");
+      var gameEl = document.getElementById("partGame");
+      var realEl = document.getElementById("partReal");
+
+      function selectPart(key) {
+        var info = partsData[key];
+        if (!info) return;
+        svgBtns.forEach(function (b) { b.classList.toggle("selected", b.getAttribute("data-part") === key); });
+        pillBtns.forEach(function (b) { b.classList.toggle("selected", b.getAttribute("data-part") === key); });
+        tagEl.textContent = info.tag;
+        titleEl.textContent = info.title;
+        analogyEl.textContent = info.analogy;
+        gameEl.textContent = info.game;
+        realEl.textContent = info.real;
+      }
+
+      svgBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { selectPart(btn.getAttribute("data-part")); });
+        btn.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectPart(btn.getAttribute("data-part"));
+          }
+        });
+      });
+      pillBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { selectPart(btn.getAttribute("data-part")); });
+      });
+      selectPart("cpu");
+
+      // Slide 3: Pull the plug
+      var plugBtn = document.getElementById("plugToggleBtn");
+      var statusText = document.getElementById("powerStatusText");
+      var ramBox = document.getElementById("ramBox");
+      var ramChips = document.querySelectorAll("#ramItems .item-chip");
+      var isOff = false;
+      if (plugBtn) {
+        plugBtn.addEventListener("click", function () {
+          isOff = !isOff;
+          ramBox.classList.toggle("powered-off", isOff);
+          ramChips.forEach(function (chip) { chip.classList.toggle("wiped", isOff); });
+          if (isOff) {
+            plugBtn.textContent = "⚡ 重新插上电源开机";
+            plugBtn.classList.remove("danger");
+            statusText.textContent = "○ 已断电！书桌(RAM)瞬间清空，仓库(SSD)安然无恙";
+            statusText.style.color = "#fb7185";
+          } else {
+            plugBtn.textContent = "🔌 点击模拟：突然断电！";
+            plugBtn.classList.add("danger");
+            statusText.textContent = "● 供电正常 (POWER ON)";
+            statusText.style.color = "#34d399";
+          }
+        });
+      }
+
+      // Slide 4: Code to Hardware 4-step Simulator
+      var codeStepBtns = document.querySelectorAll(".code-step-btn");
+      var codeLines = [1, 2, 3, 4, 5, 6].map(function (n) { return document.getElementById("cl" + n); });
+      var codeExplainBar = document.getElementById("codeExplainBar");
+      var zoneDisk = document.getElementById("zoneDisk");
+      var zoneRam = document.getElementById("zoneRam");
+      var zoneCpu = document.getElementById("zoneCpu");
+      var zoneGpu = document.getElementById("zoneGpu");
+      var zoneDiskItems = document.getElementById("zoneDiskItems");
+      var zoneRamItems = document.getElementById("zoneRamItems");
+      var zoneCpuText = document.getElementById("zoneCpuText");
+      var zoneGpuScreen = document.getElementById("zoneGpuScreen");
+
+      var codeSteps = {
+        save: {
+          activeLines: [1],
+          lit: ["disk"],
+          wipedRam: false,
+          explain: "刚写好代码按下 Ctrl+S：源代码静静躺在磁盘的文件系统（C:\\Games\\game.py）里，还没跑起来！",
+          diskHtml: '<span class="mini-badge">📁 C:\\Games\\</span><span class="mini-badge" style="border-color:rgba(251,191,36,0.6);">📄 game.py (源代码)</span><span class="mini-badge">🖼️ steve.png</span>',
+          ramHtml: '<span class="mini-badge" style="color:var(--text-dim);">（尚未运行，内存里还没有这个游戏）</span>',
+          cpuText: "空闲待命中…",
+          cpuColor: "#64748b",
+          gpuHtml: "⬛ 黑屏（游戏未启动）"
+        },
+        run: {
+          activeLines: [2, 3, 6],
+          lit: ["disk", "ram", "cpu", "gpu"],
+          wipedRam: false,
+          explain: "双击运行！系统把源代码和图片从磁盘搬进内存(RAM)，创建变量 hp=100、coins=50，显卡画出图形界面！",
+          diskHtml: '<span class="mini-badge">📁 C:\\Games\\</span><span class="mini-badge" style="border-color:rgba(251,191,36,0.6);">📄 game.py</span><span class="mini-badge">🖼️ steve.png</span>',
+          ramHtml: '<span class="mini-badge" style="border-color:var(--emerald); color:#ecfdf5;">hp = 100</span><span class="mini-badge" style="border-color:var(--emerald); color:#ecfdf5;">coins = 50</span><span class="mini-badge">🖼️ steve 贴图</span>',
+          cpuText: "正在初始化变量并呼叫显卡绘制窗口…",
+          cpuColor: "#38bdf8",
+          gpuHtml: "🎮 <strong>游戏界面：</strong>❤️❤️❤️❤️❤️ (100 HP) &nbsp;|&nbsp; 🪙 50"
+        },
+        hit: {
+          activeLines: [4, 5, 6],
+          lit: ["ram", "cpu", "gpu"],
+          wipedRam: false,
+          explain: "踩到苦力怕！CPU 算出 hp = 100 - 40 = 60，改写内存里的 hp 变量，显卡立刻重画屏幕上的血条！",
+          diskHtml: '<span class="mini-badge">📁 C:\\Games\\</span><span class="mini-badge">📄 game.py（硬盘源码不变）</span><span class="mini-badge">🖼️ steve.png</span>',
+          ramHtml: '<span class="mini-badge" style="border-color:var(--coral); color:#ffe4e6;">hp = 60 💥</span><span class="mini-badge" style="border-color:var(--emerald); color:#ecfdf5;">coins = 50</span><span class="mini-badge">🖼️ steve 贴图</span>',
+          cpuText: "执行 if hit_creeper → 计算 100 - 40 = 60！",
+          cpuColor: "#fbbf24",
+          gpuHtml: "🎮 <strong>游戏界面更新：</strong>❤️❤️❤️🖤🖤 (60 HP!) &nbsp;|&nbsp; 🪙 50"
+        },
+        crash: {
+          activeLines: [],
+          lit: ["disk"],
+          wipedRam: true,
+          explain: "没存盘突然断电！内存里的 hp=60 变量瞬间清空；但磁盘文件系统里的 game.py 源代码和图片安然无恙！",
+          diskHtml: '<span class="mini-badge" style="border-color:var(--emerald); color:#ecfdf5;">✅ C:\\Games\\game.py 完好无损</span><span class="mini-badge">✅ steve.png 完好</span>',
+          ramHtml: '<span class="mini-badge" style="color:#fda4af; border-color:rgba(251,113,133,0.4);">💥 断电清空！hp / coins 全部消失</span>',
+          cpuText: "⚡ 断电停止工作",
+          cpuColor: "#fb7185",
+          gpuHtml: "⬛ 黑屏（重新运行又能从磁盘重新开始）"
+        }
+      };
+
+      function applyCodeStep(stepKey) {
+        var st = codeSteps[stepKey];
+        if (!st) return;
+        codeStepBtns.forEach(function (b) {
+          var isMe = b.getAttribute("data-cstep") === stepKey;
+          if (b.getAttribute("data-cstep") !== "crash") {
+            b.classList.toggle("active-pill", isMe);
+            b.classList.toggle("secondary", !isMe);
+          }
+        });
+        codeLines.forEach(function (el, idx) {
+          if (el) el.classList.toggle("active-line", st.activeLines.indexOf(idx + 1) !== -1);
+        });
+        codeExplainBar.textContent = st.explain;
+        zoneDisk.classList.toggle("lit", st.lit.indexOf("disk") !== -1);
+        zoneRam.classList.toggle("lit", st.lit.indexOf("ram") !== -1);
+        zoneRam.classList.toggle("wiped-zone", st.wipedRam);
+        zoneCpu.classList.toggle("lit", st.lit.indexOf("cpu") !== -1);
+        zoneGpu.classList.toggle("lit", st.lit.indexOf("gpu") !== -1);
+        zoneDiskItems.innerHTML = st.diskHtml;
+        zoneRamItems.innerHTML = st.ramHtml;
+        zoneCpuText.textContent = st.cpuText;
+        zoneCpuText.style.color = st.cpuColor;
+        zoneGpuScreen.innerHTML = st.gpuHtml;
+      }
+
+      codeStepBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { applyCodeStep(btn.getAttribute("data-cstep")); });
+      });
+      applyCodeStep("save");
+
+      // Shared bar helper
+      function setBar(bar, valEl, pct) {
+        bar.style.width = pct + "%";
+        valEl.textContent = pct + "%";
+        bar.classList.remove("warn", "crit");
+        if (pct >= 88) bar.classList.add("crit");
+        else if (pct >= 65) bar.classList.add("warn");
+      }
+
+      // Slide 5: Loading Data Flow Simulator
+      var simLoadBtn = document.getElementById("simLoadBtn");
+      var simResetBtn = document.getElementById("simResetBtn");
+      var simStageText = document.getElementById("simStageText");
+      var nodeSsd = document.getElementById("nodeSsd");
+      var nodeRam = document.getElementById("nodeRam");
+      var nodeGpu = document.getElementById("nodeGpu");
+      var arrow1 = document.getElementById("arrow1");
+      var arrow2 = document.getElementById("arrow2");
+      var simDiskBar = document.getElementById("simDiskBar");
+      var simDiskVal = document.getElementById("simDiskVal");
+      var simRamBar = document.getElementById("simRamBar");
+      var simRamVal = document.getElementById("simRamVal");
+      var simGpuBar = document.getElementById("simGpuBar");
+      var simGpuVal = document.getElementById("simGpuVal");
+      var simTimers = [];
+
+      function clearSimTimers() { while (simTimers.length) clearTimeout(simTimers.pop()); }
+
+      function resetSim() {
+        clearSimTimers();
+        [nodeSsd, nodeRam, nodeGpu].forEach(function (n) { n.classList.remove("hot"); });
+        [arrow1, arrow2].forEach(function (a) { a.classList.remove("active"); });
+        setBar(simDiskBar, simDiskVal, 2);
+        setBar(simRamBar, simRamVal, 28);
+        setBar(simGpuBar, simGpuVal, 6);
+        simStageText.textContent = "待机中：世界数据躺在 SSD 仓库里";
+        simStageText.style.color = "#38bdf8";
+      }
+
+      if (simLoadBtn) {
+        simLoadBtn.addEventListener("click", function () {
+          resetSim();
+          simStageText.textContent = "⏳ Loading 中... SSD 仓库疯狂搬数据到 RAM 书桌！";
+          simStageText.style.color = "#fbbf24";
+          nodeSsd.classList.add("hot");
+          nodeRam.classList.add("hot");
+          arrow1.classList.add("active");
+          setBar(simDiskBar, simDiskVal, 94);
+          setBar(simRamBar, simRamVal, 58);
+          setBar(simGpuBar, simGpuVal, 35);
+
+          simTimers.push(setTimeout(function () {
+            simStageText.textContent = "🎨 书桌摊好了！CPU+GPU 全力渲染世界，仓库几乎歇菜！";
+            simStageText.style.color = "#34d399";
+            nodeSsd.classList.remove("hot");
+            arrow1.classList.remove("active");
+            nodeGpu.classList.add("hot");
+            arrow2.classList.add("active");
+            setBar(simDiskBar, simDiskVal, 1);
+            setBar(simRamBar, simRamVal, 74);
+            setBar(simGpuBar, simGpuVal, 82);
+          }, 1900));
+        });
+      }
+      if (simResetBtn) simResetBtn.addEventListener("click", resetSim);
+
+      // Slide 6: Offline Built-in Particle GPU Tester (runs only on Slide 6, index 5)
+      var pCanvas = document.getElementById("gpuParticleCanvas");
+      var pCtx = pCanvas ? pCanvas.getContext("2d") : null;
+      var pCountLabel = document.getElementById("pCountLabel");
+      var pFpsLabel = document.getElementById("pFpsLabel");
+      var pBtns = document.querySelectorAll(".p-btn");
+      var particleCount = 500;
+      var particles = [];
+      var pRafId = null;
+      var pLastTime = performance.now();
+      var pFrames = 0;
+      var pFpsTimer = 0;
+
+      function initParticles(count) {
+        particleCount = count;
+        particles = [];
+        var w = pCanvas ? pCanvas.width : 280;
+        var h = pCanvas ? pCanvas.height : 115;
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 2.6,
+            vy: (Math.random() - 0.5) * 2.6,
+            c: i % 3 === 0 ? "#38bdf8" : (i % 3 === 1 ? "#34d399" : "#a78bfa")
+          });
+        }
+        if (pCountLabel) pCountLabel.textContent = "粒子：" + count;
+      }
+
+      function tickParticles(now) {
+        if (!pCtx || !pCanvas) return;
+        var dt = now - pLastTime;
+        pLastTime = now;
+        pFrames += 1;
+        pFpsTimer += dt;
+        if (pFpsTimer >= 450) {
+          var fps = Math.round((pFrames * 1000) / pFpsTimer);
+          if (pFpsLabel) {
+            pFpsLabel.textContent = fps + " FPS";
+            pFpsLabel.style.color = fps >= 48 ? "#34d399" : (fps >= 28 ? "#fbbf24" : "#fb7185");
+          }
+          pFrames = 0;
+          pFpsTimer = 0;
+        }
+        var w = pCanvas.width;
+        var h = pCanvas.height;
+        pCtx.fillStyle = "rgba(3, 6, 13, 0.38)";
+        pCtx.fillRect(0, 0, w, h);
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          pCtx.fillStyle = p.c;
+          pCtx.fillRect(p.x, p.y, 2, 2);
+        }
+        pRafId = window.requestAnimationFrame(tickParticles);
+      }
+
+      pBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var cnt = parseInt(btn.getAttribute("data-p"), 10) || 500;
+          pBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active-pill", active);
+            b.classList.toggle("secondary", !active);
+          });
+          initParticles(cnt);
+        });
+      });
+      initParticles(500);
+
+      // Slide 7: Bottleneck Simulator
+      var scenes = {
+        chill: { title: "场景：普通看网页", desc: "所有零件都很轻松。", fps: "60 FPS", fpsColor: "#34d399", cpu: 12, gpu: 8, ram: 35, disk: 2 },
+        shaders: { title: "场景：MC 超高光影（瓶颈 = GPU！）", desc: "画师军团忙疯了（99%），正在拼命算水面反光和阴影！", fps: "22 FPS", fpsColor: "#fb7185", cpu: 42, gpu: 99, ram: 62, disk: 1 },
+        tabs: { title: "场景：45 个网页 + 游戏（瓶颈 = RAM！）", desc: "书桌彻底爆满（97%）！随时可能卡死或闪退。", fps: "18 FPS", fpsColor: "#fb7185", cpu: 55, gpu: 48, ram: 97, disk: 45 },
+        loading: { title: "场景：刚进超大存档（瓶颈 = Disk 读取中）", desc: "仓库大门全开，正把地图数据搬上书桌（马上回落）。", fps: "Loading", fpsColor: "#fbbf24", cpu: 68, gpu: 20, ram: 64, disk: 98 }
+      };
+
+      var sceneBtns = document.querySelectorAll("[data-scene]");
+      var bnTitle = document.getElementById("bnTitle");
+      var bnDesc = document.getElementById("bnDesc");
+      var bnFps = document.getElementById("bnFps");
+      var bnCpuBar = document.getElementById("bnCpuBar");
+      var bnCpuVal = document.getElementById("bnCpuVal");
+      var bnGpuBar = document.getElementById("bnGpuBar");
+      var bnGpuVal = document.getElementById("bnGpuVal");
+      var bnRamBar = document.getElementById("bnRamBar");
+      var bnRamVal = document.getElementById("bnRamVal");
+      var bnDiskBar = document.getElementById("bnDiskBar");
+      var bnDiskVal = document.getElementById("bnDiskVal");
+
+      function applyScene(key) {
+        var s = scenes[key];
+        if (!s) return;
+        sceneBtns.forEach(function (b) {
+          var active = b.getAttribute("data-scene") === key;
+          b.classList.toggle("active-pill", active);
+          b.classList.toggle("secondary", !active);
+        });
+        bnTitle.textContent = s.title;
+        bnDesc.textContent = s.desc;
+        bnFps.textContent = s.fps;
+        bnFps.style.color = s.fpsColor;
+        setBar(bnCpuBar, bnCpuVal, s.cpu);
+        setBar(bnGpuBar, bnGpuVal, s.gpu);
+        setBar(bnRamBar, bnRamVal, s.ram);
+        setBar(bnDiskBar, bnDiskVal, s.disk);
+      }
+      sceneBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { applyScene(btn.getAttribute("data-scene")); });
+      });
+      applyScene("chill");
+
+      // Slide 8: Driver Translator Simulator
+      var driverOn = true;
+      var toggleBtn = document.getElementById("driverToggleBtn");
+      var bridge = document.getElementById("driverBridge");
+      var bridgeIcon = document.getElementById("bridgeIcon");
+      var bridgeStatus = document.getElementById("bridgeStatus");
+      var winCmdText = document.getElementById("winCmdText");
+      var hwResultText = document.getElementById("hwResultText");
+      var cmdBtns = document.querySelectorAll(".cmd-btn");
+
+      var cmds = {
+        sound: {
+          win: "Windows：“请播放苦力怕爆炸音效！”",
+          okBridge: "声卡驱动翻译 → 音频电信号脉冲 [0xA4, 0xFF]",
+          okHw: "✅ 耳机轰隆一声炸响！",
+          failBridge: "❌ 没有声卡驱动，听不懂 Windows 语！",
+          failHw: "❌ 声卡一脸懵逼：静音，毫无反应。"
+        },
+        gpu: {
+          win: "Windows：“请把这 100 万个方块画到屏幕上！”",
+          okBridge: "显卡驱动翻译 → GPU Shader 渲染指令",
+          okHw: "✅ 3D 光影丝滑输出 144 FPS！",
+          failBridge: "❌ 没有显卡驱动，独显不干活！",
+          failHw: "❌ 桌面图标巨大糊成马赛克，游戏报错打不开。"
+        },
+        mic: {
+          win: "Windows：“请把麦克风语音传给游戏队友！”",
+          okBridge: "音频驱动翻译 → 把声波转成数字语音流",
+          okHw: "✅ 队友清晰听见你的喊话！",
+          failBridge: "❌ 没有麦克风驱动，音频通道断开！",
+          failHw: "❌ 麦克风静音，队友完全听不见你说话。"
+        }
+      };
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          driverOn = !driverOn;
+          if (driverOn) {
+            toggleBtn.textContent = "🟢 当前状态：驱动翻译官在岗（点我模拟罢工）";
+            toggleBtn.classList.remove("danger");
+            bridge.classList.remove("off");
+            bridgeIcon.textContent = "🧑‍💼💬";
+            bridgeStatus.textContent = "翻译官已就位，请点击上方指令测试！";
+            hwResultText.textContent = "等待测试…";
+            hwResultText.style.color = "#34d399";
+          } else {
+            toggleBtn.textContent = "🔴 当前状态：驱动已丢失/罢工（点我重新装上）";
+            toggleBtn.classList.add("danger");
+            bridge.classList.add("off");
+            bridgeIcon.textContent = "🚫❓";
+            bridgeStatus.textContent = "翻译官罢工了，再点上方指令试试看会怎样！";
+            hwResultText.textContent = "等待测试…";
+            hwResultText.style.color = "#fb7185";
+          }
+        });
+      }
+
+      cmdBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var c = cmds[btn.getAttribute("data-cmd")];
+          if (!c) return;
+          winCmdText.textContent = c.win;
+          if (driverOn) {
+            bridgeStatus.textContent = c.okBridge;
+            hwResultText.textContent = c.okHw;
+            hwResultText.style.color = "#34d399";
+          } else {
+            bridgeStatus.textContent = c.failBridge;
+            hwResultText.textContent = c.failHw;
+            hwResultText.style.color = "#fb7185";
+          }
+        });
+      });
+
+      // Slide 9: Interactive Mini Device Manager
+      var dmGpuRow = document.getElementById("dmGpuRow");
+      var dmGpuName = document.getElementById("dmGpuName");
+      var dmFixBtn = document.getElementById("dmFixBtn");
+      var dmUsbBtn = document.getElementById("dmUsbBtn");
+      var dmUsbRow = document.getElementById("dmUsbRow");
+      var dmUsbText = document.getElementById("dmUsbText");
+      var dmResetBtn = document.getElementById("dmResetBtn");
+      var dmTimers = [];
+
+      function clearDmTimers() { while (dmTimers.length) clearTimeout(dmTimers.pop()); }
+
+      if (dmFixBtn) {
+        dmFixBtn.addEventListener("click", function () {
+          dmGpuRow.classList.remove("warn-row");
+          dmGpuRow.classList.add("flash-row");
+          dmGpuName.textContent = "✅ NVIDIA GeForce RTX 显卡（驱动正常 · 高帧率已解锁！）";
+          dmGpuName.style.color = "#34d399";
+          dmFixBtn.textContent = "✅ 驱动已就绪";
+          dmFixBtn.disabled = true;
+        });
+      }
+      if (dmResetBtn) {
+        dmResetBtn.addEventListener("click", function () {
+          clearDmTimers();
+          dmGpuRow.classList.add("warn-row");
+          dmGpuRow.classList.remove("flash-row");
+          dmGpuName.textContent = "⚠️ Standard VGA Graphics Adapter（驱动缺失 · 屏幕糊成马赛克）";
+          dmGpuName.style.color = "#fbbf24";
+          dmFixBtn.textContent = "🔧 右键 → 更新驱动";
+          dmFixBtn.disabled = false;
+          dmUsbRow.classList.remove("flash-row");
+          dmUsbText.textContent = "● HID-compliant mouse（即插即用已连接）";
+          dmUsbText.style.color = "#34d399";
+        });
+      }
+      if (dmUsbBtn) {
+        dmUsbBtn.addEventListener("click", function () {
+          clearDmTimers();
+          dmUsbRow.classList.add("flash-row");
+          dmUsbText.textContent = "○ 鼠标已拔出（设备列表中消失！）";
+          dmUsbText.style.color = "#fb7185";
+          dmTimers.push(setTimeout(function () {
+            dmUsbText.textContent = "🔄 检测到新硬件！自动分配通用翻译官…";
+            dmUsbText.style.color = "#fbbf24";
+          }, 800));
+          dmTimers.push(setTimeout(function () {
+            dmUsbRow.classList.remove("flash-row");
+            dmUsbText.textContent = "● HID-compliant mouse（即插即用恢复！）";
+            dmUsbText.style.color = "#34d399";
+          }, 1700));
+        });
+      }
+
+      // Slide 10: Interactive Sound & Volume Mixer
+      var outBtns = document.querySelectorAll(".out-btn");
+      var outFeedback = document.getElementById("outFeedback");
+      outBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          outBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active-pill", active);
+            b.classList.toggle("secondary", !active);
+          });
+          if (btn.getAttribute("data-out") === "monitor") {
+            outFeedback.textContent = "⚠️ 声音跑到显示器后面去了，你戴着耳机当然听不到！";
+            outFeedback.style.color = "#fbbf24";
+          } else {
+            outFeedback.textContent = "✅ 声音正清晰传入耳机！";
+            outFeedback.style.color = "#34d399";
+          }
+        });
+      });
+
+      var micTestBtn = document.getElementById("micTestBtn");
+      var micFillBar = document.getElementById("micFillBar");
+      var micStatusText = document.getElementById("micStatusText");
+      var micTimer = null;
+      if (micTestBtn) {
+        micTestBtn.addEventListener("click", function () {
+          if (micTimer) clearTimeout(micTimer);
+          var lvl = 72 + Math.floor(Math.random() * 24);
+          micFillBar.style.width = lvl + "%";
+          micStatusText.textContent = "🟢 收到声音信号（峰值 " + lvl + "%）！麦克风工作正常！";
+          micStatusText.style.color = "#34d399";
+          micTimer = setTimeout(function () {
+            micFillBar.style.width = "8%";
+          }, 650);
+        });
+      }
+
+      var mcVolSlider = document.getElementById("mcVolSlider");
+      var mcVolVal = document.getElementById("mcVolVal");
+      var voiceVolSlider = document.getElementById("voiceVolSlider");
+      var voiceVolVal = document.getElementById("voiceVolVal");
+      if (mcVolSlider) mcVolSlider.addEventListener("input", function () { mcVolVal.textContent = mcVolSlider.value + "%"; });
+      if (voiceVolSlider) voiceVolSlider.addEventListener("input", function () { voiceVolVal.textContent = voiceVolSlider.value + "%"; });
+
+      // Slide 11: 15 vs 30 vs 60Hz-cap/144Hz Live Motion Demo (Slide index 10)
+      var r15 = document.getElementById("runner15");
+      var r30 = document.getElementById("runner30");
+      var rTop = document.getElementById("runnerTop");
+      var hzTopLabel = document.getElementById("hzTopLabel");
+      var hzPauseBtn = document.getElementById("hzPauseBtn");
+      var hzModeBtns = document.querySelectorAll(".hz-mode-btn");
+      var hzCapMode = 60;
+      var hzPaused = false;
+      var hzRafId = null;
+      var last15 = 0;
+      var last30 = 0;
+      var last60 = 0;
+      var startTs = null;
+      var pausedOffset = 0;
+
+      hzModeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          hzCapMode = parseInt(btn.getAttribute("data-hz"), 10) || 60;
+          hzModeBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active-pill", active);
+            b.classList.toggle("secondary", !active);
+          });
+          if (hzTopLabel) {
+            hzTopLabel.textContent = hzCapMode === 60
+              ? "游戏 200 FPS · 显示器目前锁在：60Hz（略顿）"
+              : "游戏 200 FPS · 已解锁高刷上限（丝滑到底！）";
+          }
+        });
+      });
+
+      if (hzPauseBtn) {
+        hzPauseBtn.addEventListener("click", function () {
+          hzPaused = !hzPaused;
+          hzPauseBtn.textContent = hzPaused ? "▶ 继续对比" : "⏸ 暂停对比";
+        });
+      }
+
+      function getPosPct(elapsedMs) {
+        var cycle = 1900;
+        var t = (elapsedMs % cycle) / cycle;
+        var wave = t < 0.5 ? t * 2 : (1 - t) * 2;
+        return 2 + wave * 86;
+      }
+
+      function animateRunners(ts) {
+        if (!startTs) startTs = ts;
+        if (!hzPaused) {
+          pausedOffset += 16.6;
+          var elapsed = ts - startTs;
+          if (rTop) {
+            if (hzCapMode === 144) {
+              rTop.style.left = getPosPct(elapsed).toFixed(2) + "%";
+            } else if (ts - last60 >= 20) {
+              // Slight visible quantization to clearly distinguish 60Hz cap vs smooth native refresh
+              last60 = ts;
+              rTop.style.left = getPosPct(elapsed).toFixed(2) + "%";
+            }
+          }
+          if (r30 && ts - last30 >= 33.3) {
+            last30 = ts;
+            r30.style.left = getPosPct(elapsed).toFixed(2) + "%";
+          }
+          if (r15 && ts - last15 >= 66.7) {
+            last15 = ts;
+            r15.style.left = getPosPct(elapsed).toFixed(2) + "%";
+          }
+        }
+        hzRafId = window.requestAnimationFrame(animateRunners);
+      }
+
+      // Slide 12: ER Quiz score + 4/4 win banner
+      var scorePill = document.getElementById("erScorePill");
+      var erWinBanner = document.getElementById("erWinBanner");
+      var solvedMap = {};
+      var quizGroups = document.querySelectorAll(".quiz-group");
+      quizGroups.forEach(function (group) {
+        var qid = group.getAttribute("data-qid");
+        var opts = group.querySelectorAll(".quiz-option");
+        opts.forEach(function (opt) {
+          opt.addEventListener("click", function () {
+            solvedMap[qid] = opt.getAttribute("data-correct") === "true";
+            var count = 0;
+            Object.keys(solvedMap).forEach(function (k) {
+              if (solvedMap[k]) count += 1;
+            });
+            if (scorePill) scorePill.textContent = "诊断正确：" + count + " / 4";
+            if (erWinBanner) erWinBanner.classList.toggle("show", count === 4);
+          });
+        });
+      });
+
+      // Slide 13: Real PC Scavenger Hunt Checklist (0 / 6 -> 6 / 6)
+      var huntItems = document.querySelectorAll(".hunt-item");
+      var huntScorePill = document.getElementById("huntScorePill");
+      var huntWinBanner = document.getElementById("huntWinBanner");
+      huntItems.forEach(function (item) {
+        item.addEventListener("click", function () {
+          item.classList.toggle("found");
+          var chk = item.querySelector(".hunt-check");
+          if (chk) chk.textContent = item.classList.contains("found") ? "✓" : "";
+          var foundCount = document.querySelectorAll(".hunt-item.found").length;
+          if (huntScorePill) huntScorePill.textContent = "真机已找到：" + foundCount + " / 6";
+          if (huntWinBanner) huntWinBanner.style.display = foundCount === 6 ? "block" : "none";
+        });
+      });
+
+      // Slide-change lifecycle management (clean timers & pause offscreen animations)
+      window.addEventListener("slidechange", function (ev) {
+        clearSimTimers();
+        clearDmTimers();
+        var idx = ev.detail ? ev.detail.index : 0;
+
+        // Slide 6 (index 5) Particle Canvas
+        if (idx === 5) {
+          if (!pRafId) {
+            pLastTime = performance.now();
+            pFrames = 0;
+            pFpsTimer = 0;
+            pRafId = window.requestAnimationFrame(tickParticles);
+          }
+        } else if (pRafId) {
+          window.cancelAnimationFrame(pRafId);
+          pRafId = null;
+        }
+
+        // Slide 11 (index 10) FPS/Hz Runners
+        if (idx === 10) {
+          if (!hzRafId) {
+            startTs = null;
+            last15 = 0;
+            last30 = 0;
+            last60 = 0;
+            hzRafId = window.requestAnimationFrame(animateRunners);
+          }
+        } else if (hzRafId) {
+          window.cancelAnimationFrame(hzRafId);
+          hzRafId = null;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
