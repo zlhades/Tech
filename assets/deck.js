@@ -112,8 +112,8 @@
     });
   });
 
-  // 30-minute countdown timer
-  var totalSeconds = 30 * 60;
+  // 60-minute countdown timer
+  var totalSeconds = 60 * 60;
   var remaining = totalSeconds;
   var timerId = null;
 
@@ -130,13 +130,13 @@
     timerEl.classList.remove("warn", "done");
     if (remaining === 0) {
       timerEl.classList.add("done");
-    } else if (remaining <= 5 * 60) {
+    } else if (remaining <= 10 * 60) {
       timerEl.classList.add("warn");
     }
   }
 
   if (timerEl) {
-    timerEl.title = "单击开始/暂停 30 分钟计时，双击重置";
+    timerEl.title = "单击开始/暂停 60 分钟计时，双击重置";
     renderTimer();
 
     timerEl.addEventListener("click", function () {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>第一课 · 透视你的电脑：硬件、程序与系统实战</title>
+  <title>第一课 · 透视你的电脑（60 分钟完整实战版）</title>
   <link rel="stylesheet" href="../assets/deck.css" />
   <style>
     /* Slide 2: PC Interior Explorer */
@@ -56,7 +56,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-glow);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -99,7 +99,81 @@
       border-color: rgba(251, 113, 133, 0.35);
     }
 
-    /* Slide 4: Code to Hardware Simulator */
+    /* Slide 4: CPU History 4-Era Timeline */
+    .era-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .era-tab-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      transition: all 0.18s ease;
+    }
+    .era-tab-btn:hover { border-color: var(--cyan); color: var(--text-main); }
+    .era-tab-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+    .era-panel {
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.4fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .era-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    /* Slide 5: 8-Bit Binary Switch Board */
+    .bit-board {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .bit-cell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+      font-family: var(--font-mono);
+    }
+    .bit-cell:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .bit-cell.on {
+      background: rgba(16, 62, 54, 0.85);
+      border-color: var(--emerald);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.35);
+    }
+    .bit-val { font-size: 1.65rem; font-weight: 900; color: var(--text-dim); margin: 4px 0; }
+    .bit-cell.on .bit-val { color: var(--emerald); }
+    .bit-weight { font-size: 0.78rem; color: var(--text-muted); }
+    .binary-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Slide 6: Code to Hardware Simulator */
     .code-hw-grid {
       display: grid;
       grid-template-columns: 0.92fr 1.28fr;
@@ -129,7 +203,6 @@
       border-left-color: var(--cyan);
     }
     .kw { color: #c084fc; }
-    .str { color: #34d399; }
     .num { color: #fbbf24; }
     .cmt { color: #64748b; }
     .hw-zones {
@@ -163,7 +236,7 @@
       border: 1px solid rgba(148, 163, 184, 0.26);
     }
 
-    /* Slide 5: Loading Flow */
+    /* Slide 7: Loading Flow */
     .flow-stage {
       background: rgba(7, 11, 20, 0.85);
       border: 1px solid var(--border-subtle);
@@ -193,7 +266,7 @@
     .flow-arrow { text-align: center; font-size: 1.35rem; color: var(--text-dim); transition: all 0.25s ease; }
     .flow-arrow.active { color: var(--emerald); text-shadow: 0 0 12px rgba(52, 211, 153, 0.85); }
 
-    /* Slide 6: Offline Particle Canvas */
+    /* Slide 8: Offline Particle Canvas */
     .particle-box {
       background: #060a14;
       border: 1px solid rgba(167, 139, 250, 0.45);
@@ -209,7 +282,7 @@
       background: #03060d;
     }
 
-    /* Slide 7: Bottleneck */
+    /* Slide 9: Bottleneck */
     .scenario-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .fps-badge {
       display: inline-flex;
@@ -222,7 +295,57 @@
       font-family: var(--font-mono);
     }
 
-    /* Slide 8: Translator */
+    /* Slide 10: Mini Processes Table */
+    .proc-window {
+      background: #0a101e;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .proc-header {
+      background: #162238;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.85rem;
+    }
+    .proc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .proc-table th, .proc-table td {
+      padding: 8px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .proc-table th { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.78rem; }
+
+    /* Slide 11: File Explorer Extension Lab */
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .file-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+    .file-card.danger-trap {
+      border-color: var(--coral);
+      background: rgba(56, 18, 30, 0.72);
+      box-shadow: 0 0 16px rgba(251, 113, 133, 0.28);
+    }
+
+    /* Slide 12: Translator */
     .translator-box {
       display: grid;
       grid-template-columns: 1fr 1.15fr 1fr;
@@ -254,7 +377,7 @@
       background: rgba(251, 113, 133, 0.1);
     }
 
-    /* Slide 9: Interactive Mini Device Manager */
+    /* Slide 13: Interactive Mini Windows Device Manager */
     .dm-window {
       background: #0a101e;
       border: 1px solid rgba(148, 163, 184, 0.35);
@@ -299,7 +422,7 @@
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
     }
 
-    /* Slide 10: Interactive Sound Panel */
+    /* Slide 14: Interactive Sound Panel */
     .mic-meter {
       height: 16px;
       border-radius: 999px;
@@ -321,7 +444,7 @@
       cursor: pointer;
     }
 
-    /* Slide 11: FPS tracks */
+    /* Slide 15: FPS tracks */
     .fps-track {
       position: relative;
       height: 30px;
@@ -341,7 +464,7 @@
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
     }
 
-    /* Slide 12: Quiz */
+    /* Slide 16: Golden Win Banner */
     .quiz-score-pill {
       font-family: var(--font-mono);
       font-size: 0.86rem;
@@ -354,19 +477,20 @@
     }
     .er-banner {
       display: none;
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 10px;
-      background: linear-gradient(90deg, rgba(52, 211, 153, 0.22), rgba(56, 189, 248, 0.22));
-      border: 1px solid var(--emerald);
-      color: #ecfdf5;
-      font-weight: 700;
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.25), rgba(245, 158, 11, 0.2));
+      border: 1px solid var(--amber);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+      color: #fef3c7;
+      font-weight: 800;
       text-align: center;
       font-size: 0.94rem;
       animation: fadeIn 0.25s ease;
     }
     .er-banner.show { display: block; }
 
-    /* Slide 13: Real PC Scavenger Hunt */
+    /* Slide 18: Real PC Scavenger Hunt */
     .hunt-item {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -407,7 +531,9 @@
     }
 
     @media (max-width: 860px) {
-      .pc-explorer, .plug-arena, .code-hw-grid, .hw-zones, .translator-box { grid-template-columns: 1fr; }
+      .pc-explorer, .plug-arena, .era-tabs, .era-panel, .bit-board, .binary-readout, .code-hw-grid, .hw-zones, .file-grid, .translator-box {
+        grid-template-columns: 1fr;
+      }
       .flow-nodes { grid-template-columns: 1fr; }
       .flow-arrow { transform: rotate(90deg); }
     }
@@ -420,9 +546,9 @@
       <span class="mission-pill">第一课 · 透视你的电脑</span>
     </div>
     <div class="hud-right">
-      <button class="timer-pill" id="lessonTimer" type="button">▶ 30:00</button>
+      <button class="timer-pill" id="lessonTimer" type="button">▶ 60:00</button>
       <button class="hud-btn" id="prevBtn" type="button">← 上一页</button>
-      <span class="slide-counter" id="slideCounter">1 / 13</span>
+      <span class="slide-counter" id="slideCounter">1 / 18</span>
       <button class="hud-btn" id="nextBtn" type="button">下一页 →</button>
       <button class="hud-btn" id="fsBtn" type="button" title="全屏 (F)">⛶ 全屏</button>
     </div>
@@ -431,51 +557,53 @@
 
   <main class="deck-stage">
     <!-- Slide 1: Cover -->
-    <section class="slide active" data-note="⏱️ 00:00-01:30 | 点右上角启动 30 分钟倒计时，按 F 全屏。开场一句话：今天不枯燥背概念，我们要打开电脑黑盒，看懂代码、游戏性能和真实机器！">
+    <section class="slide active" data-note="⏱️ 00:00-02:00 | 点右上角启动 60 分钟倒计时，按 F 全屏。开场一句话：今天从 CPU 是怎么用 0/1 发展来的讲起，打通代码、系统控制，最后把真机拆盖寻宝！">
       <div class="slide-header">
-        <span class="slide-tag">LESSON 01 · 计算机基础</span>
-        <span class="slide-tag green">⏱️ 30–40 分钟</span>
+        <span class="slide-tag">LESSON 01 · 计算机基础（60 分钟完整实战版）</span>
+        <span class="slide-tag green">⏱️ 60 分钟</span>
       </div>
       <div class="slide-body">
         <div class="cover-layout">
           <div>
-            <h1 class="cover-title">透视你的电脑<br />硬件 · 程序 · 性能 · 驱动</h1>
+            <h1 class="cover-title">透视你的电脑<br />硬件 · 二进制 · 程序 · 系统</h1>
             <p class="slide-subtitle">
-              平时天天玩 Minecraft 和 Roblox，今天带你们彻底搞懂：电脑里谁在干活、写出来的代码和变量住在哪、游戏卡了怎么查！
+              一小时彻底看透这台天天打 Minecraft 和 Roblox 的机器：从 0/1 晶体管简史、代码与变量栖息地，到进程防骗与真机大寻宝！
             </p>
             <div class="cover-meta">
               <span class="meta-chip"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> 任务管理器</span>
               <span class="meta-chip"><kbd>Win</kbd>+<kbd>←</kbd>/<kbd>→</kbd> 分屏</span>
               <span class="meta-chip"><kbd>Ctrl</kbd>+<kbd>W</kbd> 关标签</span>
-              <span class="meta-chip"><kbd>Win</kbd>+<kbd>X</kbd> 设备工具箱</span>
+              <span class="meta-chip"><kbd>Win</kbd>+<kbd>X</kbd> 设备管理器</span>
+              <span class="meta-chip"><kbd>Win</kbd>+<kbd>R</kbd> 运行直达</span>
             </div>
           </div>
-          <div class="card card-accent-cyan" style="padding:18px 20px;">
-            <div style="font-size:2.1rem; margin-bottom:6px; text-align:center;">🖥️💻⚡🔍</div>
-            <h3 style="margin-bottom:10px; text-align:center;">本节课四大通关路线</h3>
+          <div class="card card-accent-cyan" style="padding:16px 18px;">
+            <div style="font-size:1.9rem; margin-bottom:4px; text-align:center;">🖥️⚡💻🛡️🔍</div>
+            <h3 style="margin-bottom:8px; text-align:center;">今日五大通关模块</h3>
             <ul class="checklist">
-              <li><strong>1. 硬件与断电：</strong>认出 6 大核心零件 + 断电为什么丢数据</li>
-              <li><strong>2. 代码住在哪：</strong>源代码、文件系统、内存变量与图形界面</li>
-              <li><strong>3. 性能与驱动：</strong>压榨 GPU 测 FPS + 互动设备管理器与调音</li>
-              <li><strong>4. 压轴大寻宝：</strong>最后带你打开真实台式机实物核对！</li>
+              <li><strong>1. 认识硬件与断电：</strong>6 大件全称、插口防坑与断电实验</li>
+              <li><strong>2. CPU 简史与 0/1：</strong>晶体管红石开关与 8 位二进制魔法</li>
+              <li><strong>3. 代码与性能实验：</strong>源码/变量/UI 住哪 + 压榨 GPU 测 FPS</li>
+              <li><strong>4. 系统管家与防骗：</strong>进程抓贼、后缀名防毒、驱动与高刷屏</li>
+              <li><strong>5. 压轴真机大寻宝：</strong>认全外部接口 + 打开真台式机找齐 6 大件！</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="slide-footer">
-        <span>按键盘 <kbd>→</kbd> 翻页 · 按 <kbd>F</kbd> 全屏 · 按 <kbd>T</kbd> 可切换底部讲师提示</span>
-        <span>1 / 13</span>
+        <span>按键盘 <kbd>→</kbd> 翻页 · 按 <kbd>F</kbd> 全屏 · 按 <kbd>T</kbd> 开关底部讲师提示条</span>
+        <span>1 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 2: Hardware Tour + Foolproof Pills + Port Trap -->
-    <section class="slide" data-note="⏱️ 01:30-06:00 | 讲清 6 大核心零件的厨房/书桌比喻（真机最后再带看）。点上方药丸按钮或 SVG 图形都能切换说明！">
+    <!-- Slide 2: Hardware Tour + Full English Acronyms + Port Trap -->
+    <section class="slide" data-note="⏱️ 02:00-06:30 | 讲清 6 大零件（含英文全称！）和厨房/书桌比喻（真机实物留到 Slide 18 压轴再找）。">
       <div class="slide-header">
         <span class="slide-tag">PART 1 · 电脑里面有什么？</span>
-        <span class="slide-tag">01:30 – 06:00</span>
+        <span class="slide-tag">02:00 – 06:30</span>
       </div>
       <div>
-        <h2 class="slide-title">认识电脑里的 6 位幕后英雄</h2>
+        <h2 class="slide-title">认识机箱里的 6 位幕后英雄（附英文全称）</h2>
       </div>
       <div class="slide-body">
         <div class="pc-explorer">
@@ -485,47 +613,41 @@
               <button class="part-pill-btn" data-part="gpu" type="button">🎨 GPU 画师团</button>
               <button class="part-pill-btn" data-part="ram" type="button">📋 RAM 大书桌</button>
               <button class="part-pill-btn" data-part="ssd" type="button">🗄️ SSD 大仓库</button>
-              <button class="part-pill-btn" data-part="mb" type="button">🛣️ 主板</button>
-              <button class="part-pill-btn" data-part="psu" type="button">⚡ 电源</button>
+              <button class="part-pill-btn" data-part="mb" type="button">🛣️ Motherboard</button>
+              <button class="part-pill-btn" data-part="psu" type="button">⚡ PSU 电源</button>
             </div>
-            <svg viewBox="0 0 460 260" width="100%" height="205" aria-label="电脑机箱内部示意图">
-              <rect x="8" y="6" width="444" height="248" rx="14" fill="#0b1220" stroke="#334155" stroke-width="3" />
-              <!-- Motherboard -->
+            <svg viewBox="0 0 460 255" width="100%" height="198" aria-label="电脑机箱内部示意图">
+              <rect x="8" y="6" width="444" height="243" rx="14" fill="#0b1220" stroke="#334155" stroke-width="3" />
               <g class="part-btn" data-part="mb" role="button" tabindex="0" aria-label="Motherboard 主板">
-                <rect class="part-outline" x="26" y="18" width="302" height="186" rx="8" fill="#132238" stroke="#38bdf8" stroke-width="1.8" />
+                <rect class="part-outline" x="26" y="18" width="302" height="182" rx="8" fill="#132238" stroke="#38bdf8" stroke-width="1.8" />
                 <text x="38" y="38" fill="#7dd3fc" font-size="12" font-family="monospace" font-weight="bold">MOTHERBOARD 主板</text>
               </g>
-              <!-- CPU -->
               <g class="part-btn selected" data-part="cpu" role="button" tabindex="0" aria-label="CPU 中央处理器">
-                <rect class="part-outline" x="108" y="50" width="88" height="68" rx="10" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2.5" />
-                <circle cx="152" cy="84" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" />
-                <text x="152" y="88" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">CPU</text>
+                <rect class="part-outline" x="108" y="50" width="88" height="66" rx="10" fill="#1e3a5f" stroke="#38bdf8" stroke-width="2.5" />
+                <circle cx="152" cy="83" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3" />
+                <text x="152" y="87" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="bold">CPU</text>
               </g>
-              <!-- RAM with solid invisible hitbox covering both sticks & gap -->
               <g class="part-btn" data-part="ram" role="button" tabindex="0" aria-label="RAM 内存">
-                <rect x="212" y="42" width="54" height="96" fill="rgba(0,0,0,0.01)" stroke="none" />
-                <rect class="part-outline" x="218" y="46" width="16" height="80" rx="3" fill="#14532d" stroke="#34d399" stroke-width="2" />
-                <rect class="part-outline" x="242" y="46" width="16" height="80" rx="3" fill="#14532d" stroke="#34d399" stroke-width="2" />
-                <text x="238" y="140" text-anchor="middle" fill="#6ee7b7" font-size="11" font-family="monospace" font-weight="bold">RAM 内存</text>
+                <rect x="212" y="42" width="54" height="94" fill="rgba(0,0,0,0.01)" stroke="none" />
+                <rect class="part-outline" x="218" y="46" width="16" height="78" rx="3" fill="#14532d" stroke="#34d399" stroke-width="2" />
+                <rect class="part-outline" x="242" y="46" width="16" height="78" rx="3" fill="#14532d" stroke="#34d399" stroke-width="2" />
+                <text x="238" y="138" text-anchor="middle" fill="#6ee7b7" font-size="11" font-family="monospace" font-weight="bold">RAM 内存</text>
               </g>
-              <!-- GPU -->
               <g class="part-btn" data-part="gpu" role="button" tabindex="0" aria-label="GPU 显卡">
-                <rect class="part-outline" x="44" y="154" width="238" height="38" rx="7" fill="#3b1d5e" stroke="#a78bfa" stroke-width="2.2" />
-                <circle cx="95" cy="173" r="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" />
-                <circle cx="163" cy="173" r="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" />
-                <circle cx="231" cy="173" r="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" />
-                <text x="163" y="150" text-anchor="middle" fill="#c4b5fd" font-size="11" font-family="monospace" font-weight="bold">GPU 显卡（大风扇）</text>
+                <rect class="part-outline" x="44" y="152" width="238" height="36" rx="7" fill="#3b1d5e" stroke="#a78bfa" stroke-width="2.2" />
+                <circle cx="95" cy="170" r="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" />
+                <circle cx="163" cy="170" r="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" />
+                <circle cx="231" cy="170" r="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" />
+                <text x="163" y="148" text-anchor="middle" fill="#c4b5fd" font-size="11" font-family="monospace" font-weight="bold">GPU 显卡（大风扇）</text>
               </g>
-              <!-- SSD -->
               <g class="part-btn" data-part="ssd" role="button" tabindex="0" aria-label="SSD 硬盘">
-                <rect class="part-outline" x="348" y="76" width="88" height="60" rx="6" fill="#422006" stroke="#fbbf24" stroke-width="2" />
-                <text x="392" y="103" text-anchor="middle" fill="#fde68a" font-size="12" font-family="monospace" font-weight="bold">SSD</text>
-                <text x="392" y="121" text-anchor="middle" fill="#fcd34d" font-size="10">硬盘仓库</text>
+                <rect class="part-outline" x="348" y="76" width="88" height="58" rx="6" fill="#422006" stroke="#fbbf24" stroke-width="2" />
+                <text x="392" y="102" text-anchor="middle" fill="#fde68a" font-size="12" font-family="monospace" font-weight="bold">SSD</text>
+                <text x="392" y="120" text-anchor="middle" fill="#fcd34d" font-size="10">硬盘仓库</text>
               </g>
-              <!-- PSU -->
               <g class="part-btn" data-part="psu" role="button" tabindex="0" aria-label="PSU 电源">
-                <rect class="part-outline" x="26" y="212" width="180" height="34" rx="6" fill="#3f1523" stroke="#fb7185" stroke-width="2" />
-                <text x="116" y="233" text-anchor="middle" fill="#fecdd3" font-size="12" font-family="monospace" font-weight="bold">PSU 电源（心脏）</text>
+                <rect class="part-outline" x="26" y="208" width="180" height="33" rx="6" fill="#3f1523" stroke="#fb7185" stroke-width="2" />
+                <text x="116" y="229" text-anchor="middle" fill="#fecdd3" font-size="12" font-family="monospace" font-weight="bold">PSU 电源（心脏）</text>
               </g>
             </svg>
           </div>
@@ -533,12 +655,12 @@
           <div class="part-detail" id="partDetail">
             <div>
               <span class="slide-tag" id="partTag">BRAIN · 主厨</span>
-              <h3 id="partTitle" style="font-size:1.25rem; margin:8px 0 6px;">CPU（中央处理器）</h3>
-              <p id="partAnalogy" style="font-size:0.92rem; color:var(--text-main); margin-bottom:10px;"></p>
-              <div class="callout" style="margin-bottom:8px; padding:8px 11px; font-size:0.86rem;">
+              <h3 id="partTitle" style="font-size:1.18rem; margin:8px 0 6px;">CPU — Central Processing Unit（中央处理器）</h3>
+              <p id="partAnalogy" style="font-size:0.9rem; color:var(--text-main); margin-bottom:9px;"></p>
+              <div class="callout" style="margin-bottom:7px; padding:8px 11px; font-size:0.85rem;">
                 <strong>🎮 游戏里干嘛：</strong><span id="partGame"></span>
               </div>
-              <div class="callout warn" style="padding:8px 11px; font-size:0.86rem;">
+              <div class="callout warn" style="padding:8px 11px; font-size:0.85rem;">
                 <strong>👀 最后真机找哪里：</strong><span id="partReal"></span>
               </div>
             </div>
@@ -551,16 +673,16 @@
         </div>
       </div>
       <div class="slide-footer">
-        <span>点击上方按钮或示意图零件切换卡片 · 记住：主厨 / 画师军团 / 书桌 / 仓库</span>
-        <span>2 / 13</span>
+        <span>记住四大核心：CPU(主厨) · GPU(画师军团) · RAM(大书桌) · SSD(大仓库)</span>
+        <span>2 / 18</span>
       </div>
     </section>
 
     <!-- Slide 3: RAM vs SSD + PC Checkup -->
-    <section class="slide" data-note="⏱️ 06:00-09:30 | 先点“突然断电”按钮看 RAM 清空而 SSD 完好；再让两个孩子在自己电脑按 Ctrl+Shift+Esc 查 4 项配置！">
+    <section class="slide" data-note="⏱️ 06:30-09:30 | 点击“突然断电”按钮看 RAM 清空而 SSD 完好；然后两人在自己电脑按 Ctrl+Shift+Esc 查 4 项配置。">
       <div class="slide-header">
         <span class="slide-tag coral">⚡ 断电大实验 + 给自己电脑查户口</span>
-        <span class="slide-tag">06:00 – 09:30</span>
+        <span class="slide-tag">06:30 – 09:30</span>
       </div>
       <div>
         <h2 class="slide-title">为什么突然断电，没保存的文档没了，Minecraft 存档还在？</h2>
@@ -599,15 +721,127 @@
       </div>
       <div class="slide-footer">
         <span>按 Ctrl+S 的本质：把东西从“健忘的书桌(RAM)”抄一份进“永久的仓库(SSD)”！</span>
-        <span>3 / 13</span>
+        <span>3 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 4: NEW — How Code, Filesystem, Variables & GUI Live Inside Hardware -->
-    <section class="slide" data-note="⏱️ 09:30-14:00 | 重点新增！依次点 1→2→3→4 四个按钮，让孩子亲眼看懂：源代码和文件系统存在磁盘(SSD)，运行后的变量(如 hp)住在内存(RAM)，CPU 算逻辑，GPU 把结果画成界面！">
+    <!-- Slide 4: NEW — CPU History & Transistors -->
+    <section class="slide" data-note="⏱️ 09:30-13:30 | 讲清 CPU 是怎么从一间大教室进化到指甲盖大小的！重点用 Minecraft 红石开关比喻晶体管，一定要讲 1947 年飞蛾“Bug（虫子）”的真实由来，孩子会笑到记住！">
       <div class="slide-header">
-        <span class="slide-tag violet">PART 2 · 程序、变量与界面到底“住”在哪？</span>
-        <span class="slide-tag">09:30 – 14:00</span>
+        <span class="slide-tag violet">PART 2 · CPU 简史与晶体管</span>
+        <span class="slide-tag">09:30 – 13:30</span>
+      </div>
+      <div>
+        <h2 class="slide-title">CPU 是怎么从“一间大教室”缩小到“指甲盖”的？</h2>
+      </div>
+      <div class="slide-body">
+        <div class="era-tabs">
+          <button class="era-tab-btn active" data-era="e1946" type="button">
+            <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--amber);">1946 年</div>
+            <strong>💡 真空管巨无霸</strong>
+          </button>
+          <button class="era-tab-btn" data-era="e1947" type="button">
+            <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--emerald);">1947 年</div>
+            <strong>🔌 晶体管诞生</strong>
+          </button>
+          <button class="era-tab-btn" data-era="e1971" type="button">
+            <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--cyan);">1971 年</div>
+            <strong>🧩 第一颗微处理器</strong>
+          </button>
+          <button class="era-tab-btn" data-era="enow" type="button">
+            <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--violet);">今天</div>
+            <strong>🚀 现代超级 CPU</strong>
+          </button>
+        </div>
+
+        <div class="era-panel">
+          <div class="era-visual">
+            <div id="eraIcon" style="font-size:2.8rem; margin-bottom:6px;">🏢💡</div>
+            <div id="eraSize" style="font-weight:800; font-size:1.06rem; color:var(--amber); margin-bottom:6px;">整整一间大教室（30 吨重）</div>
+            <div id="eraCount" style="font-family:var(--font-mono); font-size:0.86rem; color:var(--cyan);">约 18,000 个真空管开关</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <h3 id="eraTitle" style="margin:0 0 6px; font-size:1.22rem;">ENIAC：人类第一台电子计算机之一</h3>
+              <p id="eraDesc" style="margin:0; font-size:0.94rem; color:var(--text-main);"></p>
+            </div>
+            <div class="callout warn" id="eraStory" style="font-size:0.88rem;"></div>
+          </div>
+        </div>
+
+        <div class="callout" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span><strong>🧱 听懂晶体管（Transistor）：</strong>把它想象成超微缩版 <strong>Minecraft 红石开关</strong>——只有两种状态：<strong>通电 = 1</strong> / <strong>断电 = 0</strong>！</span>
+          <span><strong>⚡ 3.5 GHz 主频：</strong>等于每秒自动按开关 <strong>35 亿次</strong>！</span>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>点击上面 4 个年代卡片，看看“Bug（虫子）”这个词是怎么来的！</span>
+        <span>4 / 18</span>
+      </div>
+    </section>
+
+    <!-- Slide 5: NEW — 8-Bit Binary Switch Board + Data Scale -->
+    <section class="slide" data-note="⏱️ 13:30-17:30 | 动手按 0/1 开关！先点“字母 A (65)”看看 64+1=65，再让他们挑战自己点出字母 M (77) 或自己的幸运数字！最后用底部尺度条解释为什么 80GB 游戏能跑在 16GB 内存里。">
+      <div class="slide-header">
+        <span class="slide-tag green">🔢 0 和 1 的魔法 · 互动晶体管开关</span>
+        <span class="slide-tag">13:30 – 17:30</span>
+      </div>
+      <div>
+        <h2 class="slide-title">既然晶体管只会说 0 和 1，电脑怎么存数字、文字和 Minecraft？</h2>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:0.9rem; color:var(--text-muted);">👆 点击下方 8 个晶体管开关（<strong>8 Bits = 1 Byte 字节</strong>），看看合起来是多少：</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-action secondary bit-preset-btn" data-val="65" type="button" style="padding:4px 10px; font-size:0.78rem;">预设：字母 A (65)</button>
+            <button class="btn-action secondary bit-preset-btn" data-val="77" type="button" style="padding:4px 10px; font-size:0.78rem;">预设：字母 M (77)</button>
+            <button class="btn-action secondary bit-preset-btn" data-val="0" type="button" style="padding:4px 10px; font-size:0.78rem;">↺ 全归 0</button>
+          </div>
+        </div>
+
+        <div class="bit-board" id="bitBoard">
+          <div class="bit-cell" data-w="128"><div class="bit-weight">128</div><div class="bit-val">0</div><div class="bit-weight">关</div></div>
+          <div class="bit-cell on" data-w="64"><div class="bit-weight">64</div><div class="bit-val">1</div><div class="bit-weight">通电</div></div>
+          <div class="bit-cell" data-w="32"><div class="bit-weight">32</div><div class="bit-val">0</div><div class="bit-weight">关</div></div>
+          <div class="bit-cell" data-w="16"><div class="bit-weight">16</div><div class="bit-val">0</div><div class="bit-weight">关</div></div>
+          <div class="bit-cell" data-w="8"><div class="bit-weight">8</div><div class="bit-val">0</div><div class="bit-weight">关</div></div>
+          <div class="bit-cell" data-w="4"><div class="bit-weight">4</div><div class="bit-val">0</div><div class="bit-weight">关</div></div>
+          <div class="bit-cell" data-w="2"><div class="bit-weight">2</div><div class="bit-val">0</div><div class="bit-weight">关</div></div>
+          <div class="bit-cell on" data-w="1"><div class="bit-weight">1</div><div class="bit-val">1</div><div class="bit-weight">通电</div></div>
+        </div>
+
+        <div class="binary-readout">
+          <div class="card card-compact card-accent-cyan" style="text-align:center;">
+            <div style="font-size:0.78rem; color:var(--text-muted);">二进制开关状态</div>
+            <strong id="binString" style="font-family:var(--font-mono); font-size:1.15rem; color:var(--cyan);">01000001</strong>
+          </div>
+          <div class="card card-compact card-accent-green" style="text-align:center;">
+            <div style="font-size:0.78rem; color:var(--text-muted);">算出的十进制数字</div>
+            <strong id="decValue" style="font-family:var(--font-mono); font-size:1.15rem; color:var(--emerald);">65</strong>
+          </div>
+          <div class="card card-compact card-accent-amber" style="text-align:center;">
+            <div style="font-size:0.78rem; color:var(--text-muted);">电脑翻译成的字符</div>
+            <strong id="asciiChar" style="font-family:var(--font-mono); font-size:1.15rem; color:var(--amber);">'A'</strong>
+          </div>
+        </div>
+
+        <div class="callout" style="font-size:0.86rem;">
+          <strong>📏 容量尺度秘密：</strong><code>1 Byte</code> (1 字母) → <code>1 KB</code> (一页文字) → <code>1 MB</code> (一张高清图) → <code>1 GB</code> (一部电影) → <code>1 TB</code> (大仓库)。<br />
+          <em>为什么 80 GB 的游戏能跑在 16 GB 的内存里？因为每次只把你当前站着的那一小块地图搬上书桌！</em>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>试着用鼠标点亮不同开关，拼出数字 42 或你自己的年龄！</span>
+        <span>5 / 18</span>
+      </div>
+    </section>
+
+    <!-- Slide 6: Code, Filesystem, Variables & GUI in Hardware -->
+    <section class="slide" data-note="⏱️ 17:30-21:30 | 依次点 1→2→3→4 四个按钮，把刚学到的 0/1、内存、磁盘、CPU、GPU 全串到代码上！">
+      <div class="slide-header">
+        <span class="slide-tag violet">PART 3 · 程序、变量与界面到底“住”在哪？</span>
+        <span class="slide-tag">17:30 – 21:30</span>
       </div>
       <div>
         <h2 class="slide-title">写一段小游戏代码时，硬件们分别在管什么？</h2>
@@ -674,16 +908,16 @@
         </div>
       </div>
       <div class="slide-footer">
-        <span>记住这句核心原理：<strong>源代码与文件系统住磁盘，运行时的程序和变量住内存，图形界面靠显卡画上屏幕！</strong></span>
-        <span>4 / 13</span>
+        <span>记住核心原理：<strong>源代码与文件系统住磁盘，运行时的程序和变量住内存，图形界面靠显卡画上屏幕！</strong></span>
+        <span>6 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 5: Loading Data Flow + Split Screen -->
-    <section class="slide" data-note="⏱️ 14:00-17:00 | 点击“启动 Minecraft 世界”演示 Loading 本质（从 SSD 仓库搬进 RAM 书桌），同时让两人用 Win+← 和 Win+→ 把电脑左右分屏！">
+    <!-- Slide 7: Loading Data Flow + Split Screen -->
+    <section class="slide" data-note="⏱️ 21:30-24:00 | 点击“启动 Minecraft 世界”演示 Loading 本质（从 SSD 仓库搬进 RAM 书桌），同时让两人用 Win+← 和 Win+→ 把电脑左右分屏！">
       <div class="slide-header">
-        <span class="slide-tag green">PART 3 · 透视电脑心跳与性能实验室</span>
-        <span class="slide-tag">14:00 – 17:00</span>
+        <span class="slide-tag green">Loading 进度条真相 + Windows 一秒分屏</span>
+        <span class="slide-tag">21:30 – 24:00</span>
       </div>
       <div>
         <h2 class="slide-title">Loading 进度条的真相 + Windows 一秒分屏</h2>
@@ -715,15 +949,15 @@
       </div>
       <div class="slide-footer">
         <span>Loading = 从仓库往书桌搬砖；进地图后，仓库几乎掉回 0%！</span>
-        <span>5 / 13</span>
+        <span>7 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 6: 3 Rapid Stress Tests + Built-in Offline Particle Stress Tester -->
-    <section class="slide" data-note="⏱️ 17:00-22:00 | 3个真实实验！实验2直接点卡片里的 500/3000/12000 粒子离线测试（有网也可点 WebGL 鱼缸），看 FPS 掉下来；实验3教 Ctrl+W 狂关标签！">
+    <!-- Slide 8: 3 Rapid Stress Tests + Built-in Offline Particle Stress Tester -->
+    <section class="slide" data-note="⏱️ 24:00-28:00 | 3个真实实验！实验2直接点卡片里的 500/5000/35000 粒子离线测试（有网也可点 WebGL 鱼缸），看耗时与 FPS 变化；实验3教 Ctrl+W 狂关标签！">
       <div class="slide-header">
         <span class="slide-tag amber">🔥 三连真实压力实验（右屏折腾，左屏监控）</span>
-        <span class="slide-tag">17:00 – 22:00</span>
+        <span class="slide-tag">24:00 – 28:00</span>
       </div>
       <div>
         <h2 class="slide-title">在你的电脑上，亲手把显卡和内存逼到极限！</h2>
@@ -750,8 +984,8 @@
             </div>
             <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:6px;">
               <button class="btn-action active-pill p-btn" data-p="500" type="button" style="padding:4px 9px; font-size:0.76rem;">500</button>
-              <button class="btn-action secondary p-btn" data-p="3500" type="button" style="padding:4px 9px; font-size:0.76rem;">3,500</button>
-              <button class="btn-action secondary p-btn" data-p="12000" type="button" style="padding:4px 9px; font-size:0.76rem;">12,000 🔥</button>
+              <button class="btn-action secondary p-btn" data-p="5000" type="button" style="padding:4px 9px; font-size:0.76rem;">5,000</button>
+              <button class="btn-action secondary p-btn" data-p="35000" type="button" style="padding:4px 9px; font-size:0.76rem;">35,000 🔥</button>
             </div>
             <p style="font-size:0.78rem;">有网也可试：<a href="https://webglsamples.org/aquarium/aquarium.html" target="_blank" rel="noopener noreferrer">WebGL 3 万条鱼 ↗</a></p>
           </div>
@@ -769,15 +1003,15 @@
       </div>
       <div class="slide-footer">
         <span>FPS（Frames Per Second）= 显卡每秒画多少张图；粒子太多画不过来就掉帧！</span>
-        <span>6 / 13</span>
+        <span>8 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 7: Bottleneck Simulator + Self-contained FPS vs Ping Reveal -->
-    <section class="slide" data-note="⏱️ 22:00-24:30 | 切换 4 个场景，强调：哪条柱子顶到 90-100% 变红谁就是瓶颈（Bottleneck）。最后用底部翻牌分清本地卡（FPS低）和网卡（Ping高）。">
+    <!-- Slide 9: Bottleneck Simulator + Halfway Break Cue -->
+    <section class="slide" data-note="⏱️ 28:00-31:00 (讲完本页可休息 2-3 分钟喝水上厕所！) | 切换 4 个场景强调瓶颈，再点开底部翻牌分清本地 FPS 低 vs 网络 Ping 高。">
       <div class="slide-header">
         <span class="slide-tag coral">🩺 互动诊断台：找出 Bottleneck（性能瓶颈）</span>
-        <span class="slide-tag">22:00 – 24:30</span>
+        <span class="slide-tag">28:00 – 31:00</span>
       </div>
       <div>
         <h2 class="slide-title">点一下不同场景：打游戏卡顿时，谁在拖后腿？</h2>
@@ -811,16 +1045,109 @@
         </div>
       </div>
       <div class="slide-footer">
-        <span>木桶效应：哪条线最先顶到 90%–100% 变红，它就是当前的瓶颈！</span>
-        <span>7 / 13</span>
+        <span>⏸️ 讲完本页刚好过半（30 分钟），可以站起来喝水休息 2–3 分钟再继续下半场！</span>
+        <span>9 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 8: Driver = Translator Simulator -->
-    <section class="slide" data-note="⏱️ 24:30-26:30 | 点 3 条指令对比“驱动在岗 vs 驱动罢工”，顺带解释为什么新鼠标插上 USB 3 秒就能用（Plug & Play）。">
+    <!-- Slide 10: NEW — Task Manager Processes & Startup Apps -->
+    <section class="slide" data-note="⏱️ 34:00-39:00 | 讲清程序(磁盘) vs 进程(内存)。让孩子点“按内存排序”揪出大户，试试安全结束游戏/Chrome，再故意点一下 Windows 核心进程触发红框拦截！最后去真机看看 Startup apps。">
+      <div class="slide-header">
+        <span class="slide-tag cyan">PART 4 · 任务管理器进阶：进程抓贼与开机自启</span>
+        <span class="slide-tag">34:00 – 39:00</span>
+      </div>
+      <div>
+        <h2 class="slide-title">程序（躺在硬盘）vs 进程（跑在内存）：谁在后台偷吃资源？</h2>
+      </div>
+      <div class="slide-body">
+        <div class="proc-window">
+          <div class="proc-header">
+            <span><strong>📊 Task Manager → Processes（模拟任务管理器）</strong></span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-action" id="procSortBtn" type="button" style="padding:4px 10px; font-size:0.78rem;">↕ 按内存从高到低排序</button>
+              <button class="btn-action secondary" id="procResetBtn" type="button" style="padding:4px 10px; font-size:0.78rem;">↺ 恢复</button>
+            </div>
+          </div>
+          <table class="proc-table">
+            <thead>
+              <tr><th>进程名称 (Name)</th><th>状态</th><th>CPU</th><th>Memory 占用</th><th>操作</th></tr>
+            </thead>
+            <tbody id="procBody"></tbody>
+          </table>
+        </div>
+
+        <div id="procFeedback" class="callout" style="font-size:0.86rem;">
+          💡 试试看：点击“按内存排序”找出吃内存大户；再试试结束卡死的游戏，或者点一下系统进程看看会怎样！
+        </div>
+
+        <div class="callout warn" style="font-size:0.85rem;">
+          <strong>🚀 真实电脑排查：</strong>切到 Task Manager 左侧 <strong>Startup apps（开机启动应用）</strong>，看看是谁让你刚开机还没打游戏书桌就满了一半？
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>铁规矩：只关自己认识且卡死的软件，看不懂的系统进程千万别乱 End task！</span>
+        <span>10 / 18</span>
+      </div>
+    </section>
+
+    <!-- Slide 11: NEW — File System, Extension Anti-Scam & Real Saves -->
+    <section class="slide" data-note="⏱️ 39:00-44:00 | 先让孩子看4个文件问哪一个危险，再点击“开启显示文件扩展名”瞬间揭穿 free_robux.png.exe 骗局！最后指导他们在真机开启后缀名并按 Win+R 找真实存档目录。">
+      <div class="slide-header">
+        <span class="slide-tag coral">🛡️ 文件系统、后缀名防骗与真存档寻宝</span>
+        <span class="slide-tag">39:00 – 44:00</span>
+      </div>
+      <div>
+        <h2 class="slide-title">黑客最爱骗小孩的伪装术：只靠一个 Windows 开关就能识破！</h2>
+      </div>
+      <div class="slide-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <button class="btn-action" id="extToggleBtn" type="button">👁️ 点击切换：开启“显示文件扩展名 (File name extensions)”</button>
+          <span id="extStatusLabel" style="font-family:var(--font-mono); font-size:0.86rem; color:var(--amber);">当前：扩展名被隐藏（容易中招！）</span>
+        </div>
+
+        <div class="file-grid" id="fileGrid">
+          <div class="file-card">
+            <div style="font-size:1.8rem;">📝</div>
+            <strong class="fname" data-short="homework" data-full="homework.docx">homework</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Word 文档</div>
+          </div>
+          <div class="file-card">
+            <div style="font-size:1.8rem;">🖼️</div>
+            <strong class="fname" data-short="castle_pic" data-full="castle_pic.jpg">castle_pic</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">静态图片</div>
+          </div>
+          <div class="file-card" id="trapFileCard">
+            <div style="font-size:1.8rem;" id="trapIcon">🖼️</div>
+            <strong class="fname" id="trapName" data-short="free_robux.png" data-full="free_robux.png.exe">free_robux.png</strong>
+            <div id="trapDesc" style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">看起来像一张图片？</div>
+          </div>
+          <div class="file-card">
+            <div style="font-size:1.8rem;">🐍</div>
+            <strong class="fname" data-short="game" data-full="game.py">game</strong>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Python 源代码</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout" style="font-size:0.85rem;">
+            <strong>✅ 必做防骗设置：</strong>打开电脑文件夹（File Explorer）→ 顶部 <strong>View → Show → 勾选 File name extensions</strong>！
+          </div>
+          <div class="callout warn" style="font-size:0.85rem;">
+            <strong>🗂️ 真机找存档：</strong>按 <kbd>Win</kbd>+<kbd>R</kbd> 输入 <code>%appdata%\.minecraft</code>（或进 <code>Documents</code>），亲眼看 <code>C:\...</code> 目录树！
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>任何后缀是 .exe 的陌生文件都是可执行的程序，千万不要随便双击！</span>
+        <span>11 / 18</span>
+      </div>
+    </section>
+
+    <!-- Slide 12: Driver = Translator Simulator -->
+    <section class="slide" data-note="⏱️ 44:00-46:00 | 点 3 条指令对比“驱动在岗 vs 驱动罢工”，顺带解释新鼠标插上 USB 3 秒就能用的 Plug & Play 原理。">
       <div class="slide-header">
         <span class="slide-tag violet">🗣️ 什么是驱动（Driver）？</span>
-        <span class="slide-tag">24:30 – 26:30</span>
+        <span class="slide-tag">44:00 – 46:00</span>
       </div>
       <div>
         <h2 class="slide-title">Windows 是怎么听懂千奇百怪硬件的“方言”的？</h2>
@@ -857,15 +1184,15 @@
       </div>
       <div class="slide-footer">
         <span>没装显卡驱动 = 翻译官罢工 → 图标巨大模糊、游戏打不开！</span>
-        <span>8 / 13</span>
+        <span>12 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 9: UPGRADED Interactive Mini Windows Device Manager -->
-    <section class="slide" data-note="⏱️ 26:30-29:00 | 互动设备管理器！先点这里面的“更新驱动”修复黄色感叹号显卡，再点“模拟插拔 USB”，然后让他们按 Win+X 去真电脑上看一看（千万别点卸载！）。">
+    <!-- Slide 13: Interactive Mini Windows Device Manager -->
+    <section class="slide" data-note="⏱️ 46:00-48:30 | 先点“更新驱动”修复黄色感叹号显卡，再点“模拟插拔 USB”，然后按 Win+X 去真电脑看 Device Manager（强调只看不点 Uninstall！）。">
       <div class="slide-header">
         <span class="slide-tag amber">🛠️ 互动实验室：Device Manager（设备管理器）</span>
-        <span class="slide-tag">26:30 – 29:00</span>
+        <span class="slide-tag">46:00 – 48:30</span>
       </div>
       <div>
         <h2 class="slide-title">按 <kbd>Win</kbd>+<kbd>X</kbd> 打开硬件花名册：帮这台“生病”的电脑修好显卡！</h2>
@@ -910,15 +1237,15 @@
       </div>
       <div class="slide-footer">
         <span>看到黄色 ⚠️ 感叹号 = 这个硬件的翻译官生病或失踪了！</span>
-        <span>9 / 13</span>
+        <span>13 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 10: UPGRADED Interactive Sound & Volume Mixer -->
-    <section class="slide" data-note="⏱️ 29:00-31:30 | 先在课件上切换输出设备、点击“对麦拍手说话”、拖动音量合成器滑块，然后让孩子去自己电脑 Win+I → System → Sound 里实际测一次麦克风！">
+    <!-- Slide 14: Interactive Sound & Volume Mixer -->
+    <section class="slide" data-note="⏱️ 48:30-50:30 | 切换 Output、点击“对麦说话/拍手”、拖动 Volume mixer 滑块，然后让孩子去自己电脑 Win+I → System → Sound 真实测一下麦克风！">
       <div class="slide-header">
         <span class="slide-tag green">🎧 互动实验室：Sound（声音与麦克风）</span>
-        <span class="slide-tag">29:00 – 31:30</span>
+        <span class="slide-tag">48:30 – 50:30</span>
       </div>
       <div>
         <h2 class="slide-title"><kbd>Win</kbd>+<kbd>I</kbd> → System → Sound：10 秒治好“队友听不见我”</h2>
@@ -958,20 +1285,20 @@
         </div>
 
         <div class="callout" style="text-align:center;">
-          <strong>口诀：</strong>自己听不见查 <strong>Output</strong>，队友听不见查 <strong>Input</strong>！现在去自己电脑对着麦试一下！
+          <strong>口诀：</strong>自己听不见查 <strong>Output</strong>，队友听不见查 <strong>Input</strong>！
         </div>
       </div>
       <div class="slide-footer">
         <span>快捷键 <kbd>Win</kbd> + <kbd>I</kbd> 秒开 Windows Settings！</span>
-        <span>10 / 13</span>
+        <span>14 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 11: UPGRADED Interactive Display & Refresh Rate Cap Demo -->
-    <section class="slide" data-note="⏱️ 31:30-34:00 | 用第3条轨道的 60Hz vs 144Hz 开关让孩子直观看到“游戏跑 200 FPS 但显示器锁 60Hz 的区别”，然后一起检查自己电脑的 Advanced display！">
+    <!-- Slide 15: Interactive Display & Refresh Rate Cap Demo -->
+    <section class="slide" data-note="⏱️ 50:30-52:30 | 切换第3条轨道的 60Hz vs 144Hz 对比动画，再带两人去自己电脑 Settings → System → Display → Advanced display 检查刷新率！">
       <div class="slide-header">
         <span class="slide-tag violet">🖥️ 互动实验室：Display 与高刷屏秘密</span>
-        <span class="slide-tag">31:30 – 34:00</span>
+        <span class="slide-tag">50:30 – 52:30</span>
       </div>
       <div>
         <h2 class="slide-title">Settings → System → Display：别让显示器偷懒锁在 60Hz！</h2>
@@ -1020,12 +1347,12 @@
       </div>
       <div class="slide-footer">
         <span>普通办公/笔记本屏幕上限常为 60Hz；高刷电竞屏记得切到 120Hz / 144Hz+！</span>
-        <span>11 / 13</span>
+        <span>15 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 12: Final Boss 4-Case Quiz (Zero Overflow) -->
-    <section class="slide" data-note="⏱️ 34:00-37:00 | 终极 Boss 战：4 道急诊室抢答题（包含今天新讲的代码与变量题！），冲刺 4/4 解锁金色通关横幅！">
+    <!-- Slide 16: Final Boss 4-Case Quiz -->
+    <section class="slide" data-note="⏱️ 52:30-55:00 | 4 道急诊室抢答题，答对 4/4 解锁金色通关横幅！">
       <div class="slide-header">
         <span class="slide-tag coral">🚑 FINAL BOSS · 4 连电脑急诊室</span>
         <span class="quiz-score-pill" id="erScorePill">诊断正确：0 / 4</span>
@@ -1037,7 +1364,7 @@
         <div class="grid-2" style="gap:10px;">
           <div class="card card-compact card-accent-amber quiz-group" data-qid="q1">
             <h4>病例 1：代码写好了，突然断电谁还在？</h4>
-            <p>保存好的 <code>game.py</code> 源代码 vs 正在运行里的血量 <code>hp = 80</code>：</p>
+            <p>保存好的 <code>game.py</code> 源代码 vs 运行中的血量变量 <code>hp = 80</code>：</p>
             <div class="quiz-options">
               <button class="quiz-option" data-correct="true" data-msg="✅ 满分！源代码存在磁盘(SSD)安全，运行变量住内存(RAM)被清空！">A. game.py 还在磁盘里，变量 hp=80 没了</button>
               <button class="quiz-option" data-correct="false" data-msg="❌ 磁盘(SSD)里的文件断电不会丢失哦！">B. 两个一起全部清空</button>
@@ -1046,11 +1373,11 @@
           </div>
 
           <div class="card card-compact card-accent-cyan quiz-group" data-qid="q2">
-            <h4>病例 2：耳机能听声音，队友却听不见我！</h4>
-            <p>打游戏连麦别人听不见你说话，第一步去哪排查？</p>
+            <h4>病例 2：收到一个叫 free_robux.png 的文件</h4>
+            <p>开启“显示文件扩展名”后发现它其实是 <code>free_robux.png.exe</code>，能点吗？</p>
             <div class="quiz-options">
-              <button class="quiz-option" data-correct="false" data-msg="❌ Output 只管你听不管你说！">A. Settings → Sound → Output</button>
-              <button class="quiz-option" data-correct="true" data-msg="✅ 精准！看 Input 选对麦没、对着麦拍手条跳不跳！">B. Settings → Sound → Input（输入）</button>
+              <button class="quiz-option" data-correct="false" data-msg="❌ 危险！它伪装成图片，真实后缀 .exe 是可执行程序！">A. 能点，写着 .png 就是图片</button>
+              <button class="quiz-option" data-correct="true" data-msg="✅ 机智！看最后真正的后缀名 .exe，这是伪装木马！">B. 绝对不能点！真实后缀是 .exe 危险程序</button>
             </div>
             <div class="quiz-feedback"></div>
           </div>
@@ -1077,17 +1404,74 @@
         </div>
 
         <div class="er-banner" id="erWinBanner">
-          🏆 4 / 4 全对通关！你们正式解锁隐藏终极任务——点击下一页，去看一台真正的电脑！
+          🏆 4 / 4 金牌满分通关！下面认识外部接口，然后直接打开真实台式机！
         </div>
       </div>
       <div class="slide-footer">
-        <span>4 / 4 满分即可前往最后一关真机大寻宝！</span>
-        <span>12 / 13</span>
+        <span>4 / 4 满分即可前往最后两页的外部接口速认与真机大寻宝！</span>
+        <span>16 / 18</span>
       </div>
     </section>
 
-    <!-- Slide 13: GRAND FINALE — Real Desktop PC Scavenger Hunt -->
-    <section class="slide" data-note="⏱️ 37:00-40:00 | 压轴大高潮！打开提前准备好的真台式机侧板（确认已断电），让两个孩子把今天学到的全部零件和代码栖息地一一指出来、每找到一个在屏幕上点勾！">
+    <!-- Slide 17: NEW — External Ports + Upgrade Budget Debate -->
+    <section class="slide" data-note="⏱️ 55:00-57:30 | 讲完机箱外面的5种常见接口，然后用底下两张辩论翻牌题考一考两个孩子能不能活学活用今天的硬件知识！">
+      <div class="slide-header">
+        <span class="slide-tag amber">PART 5 · 外部接口速认 + 硬件升级小辩论</span>
+        <span class="slide-tag">55:00 – 57:30</span>
+      </div>
+      <div>
+        <h2 class="slide-title">看懂机箱外面的接口，再来一场“预算有限怎么升级”小辩论！</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-5">
+          <div class="card card-compact card-accent-cyan" style="text-align:center;">
+            <div style="font-size:1.4rem;">🔌</div>
+            <h4>USB 2.0 (黑口)</h4>
+            <p>速度慢，最适合插鼠标、键盘。</p>
+          </div>
+          <div class="card card-compact card-accent-cyan" style="text-align:center;">
+            <div style="font-size:1.4rem;">⚡</div>
+            <h4>USB 3.0 (蓝口)</h4>
+            <p>速度快很多！插 U 盘、移动硬盘选蓝口。</p>
+          </div>
+          <div class="card card-compact card-accent-violet" style="text-align:center;">
+            <div style="font-size:1.4rem;">🔄</div>
+            <h4>USB Type-C</h4>
+            <p>椭圆形正反随便插，传数据也传画面。</p>
+          </div>
+          <div class="card card-compact card-accent-green" style="text-align:center;">
+            <div style="font-size:1.4rem;">🌐</div>
+            <h4>RJ45 网线口</h4>
+            <p>方形大口，插网线比 Wi-Fi 稳、Ping 更低！</p>
+          </div>
+          <div class="card card-compact card-accent-amber" style="text-align:center;">
+            <div style="font-size:1.4rem;">🖥️</div>
+            <h4>HDMI / DP</h4>
+            <p>连显示器专用！有独显一定要插下面横排。</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="reveal-card">
+            <div class="reveal-prompt">💬 辩论 1：给你一笔有限预算，想让 Minecraft 开光影（Shaders）画面丝滑翻倍，钱最该砸给谁？</div>
+            <div class="reveal-cover">🤫 两人先讨论 20 秒，再点击揭晓！</div>
+            <div class="reveal-answer"><strong>优先砸给 GPU（独立显卡）！</strong><br />光影、阴影、水反光全靠几千个小画师军团；另外如果本身就是 60Hz 老屏幕，显卡换好之后也别忘检查刷新率！</div>
+          </div>
+          <div class="reveal-card">
+            <div class="reveal-prompt">💬 辩论 2：平时喜欢同时开 30 个网页、语音软件，还装了 100 个 Minecraft Mod 总闪退，最该升级谁？</div>
+            <div class="reveal-cover">🤫 两人先讨论 20 秒，再点击揭晓！</div>
+            <div class="reveal-answer"><strong>优先升级 RAM（内存条）！</strong><br />书桌太小同时摊不开这么多东西就会闪退，从 8 GB / 16 GB 升到 32 GB 瞬间宽敞！</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>准备好了吗？翻到最后一页——现在去打开真正的台式机！</span>
+        <span>17 / 18</span>
+      </div>
+    </section>
+
+    <!-- Slide 18: GRAND FINALE — Real Desktop PC Scavenger Hunt -->
+    <section class="slide" data-note="⏱️ 57:30-60:00 | 压轴大高潮！打开提前断电的真台式机侧板，让两个孩子先摸金属外壳去静电，再对照屏幕上 6 项清单一个个指认并点勾，凑齐 6/6 收官！">
       <div class="slide-header">
         <span class="slide-tag green">🔍 压轴大挑战 · 去看一台真实的电脑！</span>
         <span class="quiz-score-pill" id="huntScorePill">真机已找到：0 / 6</span>
@@ -1103,11 +1487,11 @@
           </div>
           <div class="hunt-item" data-hunt="2">
             <span class="hunt-check"></span>
-            <div><strong>2. 找到散热风扇底下的 CPU（主厨）</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">以后代码里所有的 if 和计算都是它来算</span></div>
+            <div><strong>2. 找到散热风扇底下的 CPU（装百亿晶体管的主厨）</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">以后代码里所有的 0/1 计算和 if 判断都靠它</span></div>
           </div>
           <div class="hunt-item" data-hunt="3">
             <span class="hunt-check"></span>
-            <div><strong>3. 找到插在旁边细长条的 RAM（内存）</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">程序跑起来后，所有变量（血量/金币）的家</span></div>
+            <div><strong>3. 找到插在旁边细长条的 RAM（内存）</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">程序和进程跑起来后，所有变量（血量/金币）的家</span></div>
           </div>
           <div class="hunt-item" data-hunt="4">
             <span class="hunt-check"></span>
@@ -1119,7 +1503,7 @@
           </div>
           <div class="hunt-item" data-hunt="6">
             <span class="hunt-check"></span>
-            <div><strong>6. 绕到机箱背后，指认显示器线插哪一排！</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">独立显卡横排 ✅ vs 主板竖排 ❌</span></div>
+            <div><strong>6. 绕到机箱背后，指认各种外接口 &amp; 显示器插哪一排！</strong><br /><span style="font-size:0.82rem; color:var(--text-muted);">独显横排 ✅ vs 主板竖排 ❌ · 蓝口 USB 3.0 · 网线口</span></div>
           </div>
         </div>
 
@@ -1128,13 +1512,13 @@
         </div>
 
         <div class="callout" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span><strong>🔑 带走的 4 把快捷键钥匙：</strong><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> · <kbd>Win</kbd>+<kbd>←/→</kbd> · <kbd>Ctrl</kbd>+<kbd>W</kbd> · <kbd>Win</kbd>+<kbd>X</kbd></span>
+          <span><strong>🔑 带走的 5 把快捷键：</strong><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> · <kbd>Win</kbd>+<kbd>←/→</kbd> · <kbd>Ctrl</kbd>+<kbd>W</kbd> · <kbd>Win</kbd>+<kbd>X</kbd> · <kbd>Win</kbd>+<kbd>R</kbd></span>
           <a href="../index.html">🏠 返回课程首页</a>
         </div>
       </div>
       <div class="slide-footer">
         <span>安全第一：真机已断电，今天只用眼睛找、用手指认，不用拔拆零件！</span>
-        <span>13 / 13</span>
+        <span>18 / 18</span>
       </div>
     </section>
   </main>
@@ -1151,28 +1535,28 @@
       var partsData = {
         cpu: {
           tag: "BRAIN · 主厨",
-          title: "CPU（中央处理器）",
+          title: "CPU — Central Processing Unit（中央处理器）",
           analogy: "厨房里的顶级主厨：非常聪明、什么代码逻辑都会算，但一次只能专心做几道菜。",
           game: "算 Minecraft 里僵尸怎么追你、红石电路触发、程序里的加减法和 if 判断。",
           real: "压在机箱上半部分大风扇/散热器底下的方芯片就是它。"
         },
         gpu: {
           tag: "ARTISTS · 画师军团",
-          title: "GPU（独立显卡）",
+          title: "GPU — Graphics Processing Unit（图形处理器 / 显卡）",
           analogy: "几千个小画师组成的军团：单个没主厨聪明，但能一瞬间同时画好几百万个像素点！",
           game: "把 3D 方块、光影（Shaders）和程序的图形界面画成屏幕画面，直接决定 FPS 顺不顺滑。",
           real: "横插在主板上最大块、自带 2–3 个大风扇的长方形硬件。"
         },
         ram: {
           tag: "DESK · 大书桌",
-          title: "RAM（运行内存）",
-          analogy: "主厨面前的超级大书桌：速度飞快，程序运行时的变量和画面都摊在这里，但断电就清空。",
+          title: "RAM — Random Access Memory（随机存取运行内存）",
+          analogy: "主厨面前的超级大书桌：CPU 可以直接跳到任意位置瞬间读写，但一断电就会清空。",
           game: "装太多 Minecraft Mod 闪退，或者开 30 个网页再进游戏卡死，通常就是书桌塞满了。",
           real: "紧挨着 CPU 旁边竖着插的 1–4 根细长条（有些还带 RGB 炫彩灯）。"
         },
         ssd: {
           tag: "WAREHOUSE · 大仓库",
-          title: "SSD（固态硬盘/磁盘）",
+          title: "SSD — Solid State Drive（固态硬盘/磁盘）",
           analogy: "旁边的巨大书架/仓库：空间大、断电不丢东西，文件系统、源代码和游戏全存在这！",
           game: "存放 Windows 系统、写好的代码文件、城堡存档。Loading 条就是在把数据从仓库搬上书桌！",
           real: "贴在主板上的小口香糖条（M.2 SSD），或连着数据线的小盒子。"
@@ -1186,7 +1570,7 @@
         },
         psu: {
           tag: "HEART · 供电心脏",
-          title: "PSU（电源）",
+          title: "PSU — Power Supply Unit（电源供应器）",
           analogy: "电脑的心脏：把墙上高压电变成零件能安全使用的温和直流电。",
           game: "显卡越强越耗电，心脏够有力电脑才不会打游戏打到一半黑屏重启。",
           real: "藏在机箱最底部角落的铁盒子，伸出一大捆粗电线。"
@@ -1252,7 +1636,119 @@
         });
       }
 
-      // Slide 4: Code to Hardware 4-step Simulator
+      // Slide 4: CPU History 4-Era Timeline
+      var eraBtns = document.querySelectorAll(".era-tab-btn");
+      var eraIcon = document.getElementById("eraIcon");
+      var eraSize = document.getElementById("eraSize");
+      var eraCount = document.getElementById("eraCount");
+      var eraTitle = document.getElementById("eraTitle");
+      var eraDesc = document.getElementById("eraDesc");
+      var eraStory = document.getElementById("eraStory");
+
+      var eras = {
+        e1946: {
+          icon: "🏢💡",
+          size: "整整一间大教室（约 30 吨重）",
+          count: "约 18,000 个真空管开关",
+          title: "1946 · 真空管巨无霸（ENIAC）",
+          desc: "最早的电子计算机没有芯片，全靠一万八千个像小灯泡一样的玻璃真空管一亮一灭来表示 1 和 0。开机时耗电大到听说能让全城路灯闪一下，而且玻璃管动不动就烧坏！",
+          story: "🦋 真实历史冷知识（Bug 的由来）：1947 年工程师发现计算机算错了，拆开机器一看，原来是一只真实的小飞蛾飞进去被灯光吸引、卡死在继电器开关里——工程师把虫子贴进日记本写下“First actual case of bug being found”，从此程序出错就叫 Bug！"
+        },
+        e1947: {
+          icon: "🔌⚡",
+          size: "从灯泡缩小到绿豆大小",
+          count: "晶体管 Transistor 发明（1947 年）",
+          title: "1947 · 晶体管：改变人类文明的微小开关",
+          desc: "贝尔实验室的科学家发明了晶体管，用小小一块固体半导体取代了又热又易碎的玻璃真空管。没有机械动作、不会烧灯丝，通电就是 1，断电就是 0——这正是现代 CPU 的基本砖块！",
+          story: "🧱 怎么理解它？把它想成超微缩版 Minecraft 红石开关：一个开关没啥了不起，但把几百万个开关连成电路，就能做加减法、做 if 判断！"
+        },
+        e1971: {
+          icon: "🧩🔍",
+          size: "缩小到一枚小指指甲盖",
+          count: "2,300 个晶体管塞进一块芯片（Intel 4004）",
+          title: "1971 · 第一颗商用微处理器诞生",
+          desc: "工程师发明了把几千个晶体管“光刻”印在同一小片硅片上的集成电路技术。曾经需要占满一间屋子的计算大脑，第一次浓缩成了可以装进桌面盒子里的单颗芯片，家用个人电脑的时代由此开启！",
+          story: "📈 著名的摩尔定律：在此后的几十年里，芯片上塞进的晶体管数量大约每 18–24 个月就会翻一倍！"
+        },
+        enow: {
+          icon: "🚀🧠",
+          size: "指甲盖大小却藏着宇宙级工厂",
+          count: "100 亿 – 500+ 亿个晶体管！",
+          title: "今天 · 现代多核 CPU",
+          desc: "现在一颗普通电脑 CPU 里面挤进了上百亿个比病毒还要小很多的晶体管，而且分成 6 个、8 个、16 个独立的核心（Cores）一起干活，主频 3.5 GHz 代表它们每秒能开关 35 亿次！",
+          story: "🎮 对比一下：1946 年 30 吨重的 ENIAC 每秒能算 5,000 次加法；你桌上的电脑比它强出几十亿倍！"
+        }
+      };
+
+      function selectEra(key) {
+        var e = eras[key];
+        if (!e) return;
+        eraBtns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-era") === key); });
+        eraIcon.textContent = e.icon;
+        eraSize.textContent = e.size;
+        eraCount.textContent = e.count;
+        eraTitle.textContent = e.title;
+        eraDesc.textContent = e.desc;
+        eraStory.innerHTML = e.story;
+      }
+      eraBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () { selectEra(btn.getAttribute("data-era")); });
+      });
+      selectEra("e1946");
+
+      // Slide 5: 8-Bit Binary Switch Board
+      var bitCells = Array.prototype.slice.call(document.querySelectorAll(".bit-cell"));
+      var bitPresetBtns = document.querySelectorAll(".bit-preset-btn");
+      var binStringEl = document.getElementById("binString");
+      var decValueEl = document.getElementById("decValue");
+      var asciiCharEl = document.getElementById("asciiChar");
+
+      function updateBinaryReadout() {
+        var binStr = "";
+        var total = 0;
+        bitCells.forEach(function (cell) {
+          var isOn = cell.classList.contains("on");
+          var w = parseInt(cell.getAttribute("data-w"), 10) || 0;
+          binStr += isOn ? "1" : "0";
+          if (isOn) total += w;
+          var valDiv = cell.querySelector(".bit-val");
+          var stateDiv = cell.querySelectorAll(".bit-weight")[1];
+          if (valDiv) valDiv.textContent = isOn ? "1" : "0";
+          if (stateDiv) stateDiv.textContent = isOn ? "通电" : "关";
+        });
+        if (binStringEl) binStringEl.textContent = binStr;
+        if (decValueEl) decValueEl.textContent = String(total);
+        if (asciiCharEl) {
+          if (total >= 33 && total <= 126) {
+            asciiCharEl.textContent = "'" + String.fromCharCode(total) + "'";
+          } else if (total === 32) {
+            asciiCharEl.textContent = "'空格'";
+          } else {
+            asciiCharEl.textContent = "控制符 / 数字 " + total;
+          }
+        }
+      }
+
+      bitCells.forEach(function (cell) {
+        cell.addEventListener("click", function () {
+          cell.classList.toggle("on");
+          updateBinaryReadout();
+        });
+      });
+
+      bitPresetBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = parseInt(btn.getAttribute("data-val"), 10) || 0;
+          bitCells.forEach(function (cell) {
+            var w = parseInt(cell.getAttribute("data-w"), 10) || 0;
+            cell.classList.toggle("on", (v & w) !== 0);
+          });
+          updateBinaryReadout();
+        });
+      });
+      updateBinaryReadout();
+
+      // Slide 6: Code to Hardware 4-step Simulator
       var codeStepBtns = document.querySelectorAll(".code-step-btn");
       var codeLines = [1, 2, 3, 4, 5, 6].map(function (n) { return document.getElementById("cl" + n); });
       var codeExplainBar = document.getElementById("codeExplainBar");
@@ -1352,7 +1848,7 @@
         else if (pct >= 65) bar.classList.add("warn");
       }
 
-      // Slide 5: Loading Data Flow Simulator
+      // Slide 7: Loading Data Flow Simulator
       var simLoadBtn = document.getElementById("simLoadBtn");
       var simResetBtn = document.getElementById("simResetBtn");
       var simStageText = document.getElementById("simStageText");
@@ -1409,13 +1905,12 @@
       }
       if (simResetBtn) simResetBtn.addEventListener("click", resetSim);
 
-      // Slide 6: Offline Built-in Particle GPU Tester (runs only on Slide 6, index 5)
+      // Slide 8 (index 7): Offline Built-in Particle GPU Tester
       var pCanvas = document.getElementById("gpuParticleCanvas");
       var pCtx = pCanvas ? pCanvas.getContext("2d") : null;
       var pCountLabel = document.getElementById("pCountLabel");
       var pFpsLabel = document.getElementById("pFpsLabel");
       var pBtns = document.querySelectorAll(".p-btn");
-      var particleCount = 500;
       var particles = [];
       var pRafId = null;
       var pLastTime = performance.now();
@@ -1423,7 +1918,6 @@
       var pFpsTimer = 0;
 
       function initParticles(count) {
-        particleCount = count;
         particles = [];
         var w = pCanvas ? pCanvas.width : 280;
         var h = pCanvas ? pCanvas.height : 115;
@@ -1458,6 +1952,7 @@
         var h = pCanvas.height;
         pCtx.fillStyle = "rgba(3, 6, 13, 0.38)";
         pCtx.fillRect(0, 0, w, h);
+        var t0 = performance.now();
         for (var i = 0; i < particles.length; i++) {
           var p = particles[i];
           p.x += p.vx;
@@ -1466,6 +1961,10 @@
           if (p.y < 0 || p.y > h) p.vy *= -1;
           pCtx.fillStyle = p.c;
           pCtx.fillRect(p.x, p.y, 2, 2);
+        }
+        var drawMs = performance.now() - t0;
+        if (pFpsTimer === 0 && pCountLabel) {
+          pCountLabel.textContent = "粒子：" + particles.length + " (" + drawMs.toFixed(1) + "ms)";
         }
         pRafId = window.requestAnimationFrame(tickParticles);
       }
@@ -1483,7 +1982,7 @@
       });
       initParticles(500);
 
-      // Slide 7: Bottleneck Simulator
+      // Slide 9: Bottleneck Simulator
       var scenes = {
         chill: { title: "场景：普通看网页", desc: "所有零件都很轻松。", fps: "60 FPS", fpsColor: "#34d399", cpu: 12, gpu: 8, ram: 35, disk: 2 },
         shaders: { title: "场景：MC 超高光影（瓶颈 = GPU！）", desc: "画师军团忙疯了（99%），正在拼命算水面反光和阴影！", fps: "22 FPS", fpsColor: "#fb7185", cpu: 42, gpu: 99, ram: 62, disk: 1 },
@@ -1526,7 +2025,116 @@
       });
       applyScene("chill");
 
-      // Slide 8: Driver Translator Simulator
+      // Slide 10: Interactive Task Manager Processes Table
+      var procBody = document.getElementById("procBody");
+      var procSortBtn = document.getElementById("procSortBtn");
+      var procResetBtn = document.getElementById("procResetBtn");
+      var procFeedback = document.getElementById("procFeedback");
+      var initialProcs = [
+        { id: "sys", name: "🪟 Windows System Core", status: "系统核心", cpu: "2%", memMb: 420, memLabel: "420 MB", protectedSys: true },
+        { id: "mc", name: "⛏️ Minecraft (Not Responding)", status: "⚠️ 未响应卡死", cpu: "48%", memMb: 2450, memLabel: "2,450 MB", protectedSys: false },
+        { id: "chrome", name: "🌐 Chrome (28 个网页标签)", status: "后台吃内存", cpu: "12%", memMb: 3800, memLabel: "3,800 MB", protectedSys: false },
+        { id: "voice", name: "💬 语音连麦工具", status: "正常", cpu: "3%", memMb: 280, memLabel: "280 MB", protectedSys: false }
+      ];
+      var procs = [];
+      var procSorted = false;
+
+      function resetProcs() {
+        procs = initialProcs.map(function (p) { return Object.assign({}, p); });
+        procSorted = false;
+        if (procSortBtn) procSortBtn.textContent = "↕ 按内存从高到低排序";
+        if (procFeedback) {
+          procFeedback.className = "callout";
+          procFeedback.textContent = "💡 试试看：点击“按内存排序”找出吃内存大户；再试试结束卡死的游戏，或者点一下系统进程看看会怎样！";
+        }
+        renderProcs();
+      }
+
+      function renderProcs() {
+        if (!procBody) return;
+        procBody.innerHTML = "";
+        procs.forEach(function (p) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td><strong>" + p.name + "</strong></td>" +
+            '<td style="color:' + (p.status.indexOf("⚠️") !== -1 ? "#fbbf24" : "var(--text-muted)") + ';">' + p.status + "</td>" +
+            '<td style="font-family:var(--font-mono);">' + p.cpu + "</td>" +
+            '<td style="font-family:var(--font-mono); color:' + (p.memMb >= 2000 ? "#fb7185" : "var(--emerald)") + ';"><strong>' + p.memLabel + "</strong></td>" +
+            '<td><button type="button" class="btn-action ' + (p.protectedSys ? "danger" : "secondary") + ' end-proc-btn" data-pid="' + p.id + '" style="padding:3px 10px; font-size:0.78rem;">End task</button></td>';
+          procBody.appendChild(tr);
+        });
+
+        procBody.querySelectorAll(".end-proc-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var pid = btn.getAttribute("data-pid");
+            var target = procs.filter(function (x) { return x.id === pid; })[0];
+            if (!target) return;
+            if (target.protectedSys) {
+              procFeedback.className = "callout danger";
+              procFeedback.textContent = "🛑 危险拦截！这是 Windows 系统核心进程——强制关掉它可能会导致黑屏或蓝屏重启！";
+            } else {
+              procs = procs.filter(function (x) { return x.id !== pid; });
+              procFeedback.className = "callout success";
+              procFeedback.textContent = "✅ 已安全结束 " + target.name + "，瞬间释放了 " + target.memLabel + " 内存空间！";
+              renderProcs();
+            }
+          });
+        });
+      }
+
+      if (procSortBtn) {
+        procSortBtn.addEventListener("click", function () {
+          procSorted = !procSorted;
+          if (procSorted) {
+            procs.sort(function (a, b) { return b.memMb - a.memMb; });
+            procSortBtn.textContent = "✅ 已按内存从高到低排好";
+            procFeedback.className = "callout";
+            procFeedback.textContent = "👀 一眼揪出大户：Chrome (28 个标签) 正在悄悄吃掉 3,800 MB 内存！";
+          } else {
+            procs.sort(function (a, b) { return a.memMb - b.memMb; });
+            procSortBtn.textContent = "↕ 按内存从高到低排序";
+          }
+          renderProcs();
+        });
+      }
+      if (procResetBtn) procResetBtn.addEventListener("click", resetProcs);
+      resetProcs();
+
+      // Slide 11: File Extension Toggle
+      var extToggleBtn = document.getElementById("extToggleBtn");
+      var extStatusLabel = document.getElementById("extStatusLabel");
+      var trapFileCard = document.getElementById("trapFileCard");
+      var trapIcon = document.getElementById("trapIcon");
+      var trapDesc = document.getElementById("trapDesc");
+      var fnameEls = document.querySelectorAll(".fname");
+      var showExts = false;
+
+      if (extToggleBtn) {
+        extToggleBtn.addEventListener("click", function () {
+          showExts = !showExts;
+          fnameEls.forEach(function (el) {
+            el.textContent = showExts ? el.getAttribute("data-full") : el.getAttribute("data-short");
+          });
+          trapFileCard.classList.toggle("danger-trap", showExts);
+          if (showExts) {
+            extToggleBtn.textContent = "🙈 点击隐藏扩展名（看看骗局怎么伪装）";
+            extStatusLabel.textContent = "当前：已显示完整后缀名（安全防护开启！）";
+            extStatusLabel.style.color = "#34d399";
+            trapIcon.textContent = "🚨";
+            trapDesc.textContent = "伪装成图片的病毒 .exe 程序！";
+            trapDesc.style.color = "#fda4af";
+          } else {
+            extToggleBtn.textContent = "👁️ 点击切换：开启“显示文件扩展名 (File name extensions)”";
+            extStatusLabel.textContent = "当前：扩展名被隐藏（容易中招！）";
+            extStatusLabel.style.color = "#fbbf24";
+            trapIcon.textContent = "🖼️";
+            trapDesc.textContent = "看起来像一张图片？";
+            trapDesc.style.color = "#94a3b8";
+          }
+        });
+      }
+
+      // Slide 12: Driver Translator Simulator
       var driverOn = true;
       var toggleBtn = document.getElementById("driverToggleBtn");
       var bridge = document.getElementById("driverBridge");
@@ -1600,7 +2208,7 @@
         });
       });
 
-      // Slide 9: Interactive Mini Device Manager
+      // Slide 13: Interactive Mini Device Manager
       var dmGpuRow = document.getElementById("dmGpuRow");
       var dmGpuName = document.getElementById("dmGpuName");
       var dmFixBtn = document.getElementById("dmFixBtn");
@@ -1654,7 +2262,7 @@
         });
       }
 
-      // Slide 10: Interactive Sound & Volume Mixer
+      // Slide 14: Interactive Sound & Volume Mixer
       var outBtns = document.querySelectorAll(".out-btn");
       var outFeedback = document.getElementById("outFeedback");
       outBtns.forEach(function (btn) {
@@ -1698,7 +2306,7 @@
       if (mcVolSlider) mcVolSlider.addEventListener("input", function () { mcVolVal.textContent = mcVolSlider.value + "%"; });
       if (voiceVolSlider) voiceVolSlider.addEventListener("input", function () { voiceVolVal.textContent = voiceVolSlider.value + "%"; });
 
-      // Slide 11: 15 vs 30 vs 60Hz-cap/144Hz Live Motion Demo (Slide index 10)
+      // Slide 15 (index 14): 15 vs 30 vs 60Hz-cap/144Hz Live Motion Demo
       var r15 = document.getElementById("runner15");
       var r30 = document.getElementById("runner30");
       var rTop = document.getElementById("runnerTop");
@@ -1712,7 +2320,6 @@
       var last30 = 0;
       var last60 = 0;
       var startTs = null;
-      var pausedOffset = 0;
 
       hzModeBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1747,13 +2354,11 @@
       function animateRunners(ts) {
         if (!startTs) startTs = ts;
         if (!hzPaused) {
-          pausedOffset += 16.6;
           var elapsed = ts - startTs;
           if (rTop) {
             if (hzCapMode === 144) {
               rTop.style.left = getPosPct(elapsed).toFixed(2) + "%";
-            } else if (ts - last60 >= 20) {
-              // Slight visible quantization to clearly distinguish 60Hz cap vs smooth native refresh
+            } else if (ts - last60 >= 22) {
               last60 = ts;
               rTop.style.left = getPosPct(elapsed).toFixed(2) + "%";
             }
@@ -1770,7 +2375,7 @@
         hzRafId = window.requestAnimationFrame(animateRunners);
       }
 
-      // Slide 12: ER Quiz score + 4/4 win banner
+      // Slide 16: ER Quiz score + 4/4 golden win banner
       var scorePill = document.getElementById("erScorePill");
       var erWinBanner = document.getElementById("erWinBanner");
       var solvedMap = {};
@@ -1791,7 +2396,7 @@
         });
       });
 
-      // Slide 13: Real PC Scavenger Hunt Checklist (0 / 6 -> 6 / 6)
+      // Slide 18: Real PC Scavenger Hunt Checklist (0 / 6 -> 6 / 6)
       var huntItems = document.querySelectorAll(".hunt-item");
       var huntScorePill = document.getElementById("huntScorePill");
       var huntWinBanner = document.getElementById("huntWinBanner");
@@ -1812,8 +2417,8 @@
         clearDmTimers();
         var idx = ev.detail ? ev.detail.index : 0;
 
-        // Slide 6 (index 5) Particle Canvas
-        if (idx === 5) {
+        // Slide 8 (index 7) Particle Canvas
+        if (idx === 7) {
           if (!pRafId) {
             pLastTime = performance.now();
             pFrames = 0;
@@ -1825,8 +2430,8 @@
           pRafId = null;
         }
 
-        // Slide 11 (index 10) FPS/Hz Runners
-        if (idx === 10) {
+        // Slide 15 (index 14) FPS/Hz Runners
+        if (idx === 14) {
           if (!hzRafId) {
             startTs = null;
             last15 = 0;

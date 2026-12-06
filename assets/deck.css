@@ -367,6 +367,12 @@ a:hover {
   gap: 12px;
 }
 
+.grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -606,21 +612,21 @@ kbd {
   color: var(--emerald);
 }
 
-/* Hidden Teacher Cue Drawer (Toggle with T key) - guaranteed inside 1280x720 */
+/* Hidden Teacher Cue Drawer (Toggle with T key) - sits cleanly above slide footer inside 1280x720 */
 .teacher-cue-drawer {
   position: fixed;
-  bottom: 10px;
+  bottom: 96px;
   left: 50%;
   transform: translateX(-50%);
   width: min(920px, calc(100vw - 32px));
   background: rgba(15, 23, 42, 0.97);
   border: 1px solid var(--amber);
   border-radius: 12px;
-  padding: 10px 16px;
+  padding: 8px 14px;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72);
   z-index: 80;
   display: none;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
 }
 .teacher-cue-drawer.open {
   display: block;
@@ -757,7 +763,8 @@ kbd {
   .cover-layout,
   .grid-2,
   .grid-3,
-  .grid-4 {
+  .grid-4,
+  .grid-5 {
     grid-template-columns: 1fr;
   }
   .slide {
