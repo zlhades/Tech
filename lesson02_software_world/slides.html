@@ -141,7 +141,49 @@
       color: var(--amber);
     }
 
-    /* Slide 9: Robot Algorithm Grid */
+    /* Slide 9: Data Structures + Algorithms */
+    .dsa-formula {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .dsa-chip {
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: #0b1220;
+      border: 1px solid var(--border-subtle);
+    }
+    .hotbar-mini {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .hb-slot {
+      background: #090f1d;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 6px;
+      padding: 5px 2px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+    }
+    .book-compare {
+      background: rgba(7, 11, 20, 0.84);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 12px 16px;
+    }
+
+    /* Slide 10: Robot Algorithm Grid */
     .robot-layout {
       display: grid;
       grid-template-columns: 1.02fr 1.18fr;
@@ -293,7 +335,7 @@
     <div class="hud-right">
       <button class="timer-pill" id="lessonTimer" type="button">▶ 60:00</button>
       <button class="hud-btn" id="prevBtn" type="button">← 上一页</button>
-      <span class="slide-counter" id="slideCounter">1 / 12</span>
+      <span class="slide-counter" id="slideCounter">1 / 13</span>
       <button class="hud-btn" id="nextBtn" type="button">下一页 →</button>
       <button class="hud-btn" id="fsBtn" type="button" title="全屏 (F)">⛶ 全屏</button>
     </div>
@@ -305,7 +347,7 @@
     <section class="slide active" data-note="⏱️ 00:00-02:00 | 启动右上角 60:00 计时器。一句话定调：第一课看清了电脑的“身体(硬件)”，今天我们把“灵魂与规则(软件)”的高层地图一次画明白！">
       <div class="slide-header">
         <span class="slide-tag">LESSON 02 · 计算机基础（60 分钟完整版）</span>
-        <span class="slide-tag green">⏱️ 60 分钟 · 12 页精讲</span>
+        <span class="slide-tag green">⏱️ 60 分钟 · 13 页精讲</span>
       </div>
       <div class="slide-body">
         <div class="cover-layout">
@@ -327,7 +369,7 @@
             <ul class="checklist">
               <li><strong>1. 轻复习扫雷：</strong>4 个核心问题，今天由你们来讲！</li>
               <li><strong>2. 软件全景图：</strong>三层大楼、IPO 规律、代码翻译官与三种形态</li>
-              <li><strong>3. 思维与观察：</strong>前后端防作弊 + 机器人算法游戏 + <code>F12</code></li>
+              <li><strong>3. 思维与观察：</strong>前后端防作弊 + 数据结构与算法 + 机器人游戏 + <code>F12</code></li>
               <li><strong>4. 总结与作业：</strong>硬件软件合体全景图 + 记事本小作业</li>
             </ul>
           </div>
@@ -335,7 +377,7 @@
       </div>
       <div class="slide-footer">
         <span>按键盘 <kbd>→</kbd> 翻页 · 按 <kbd>F</kbd> 全屏 · 按 <kbd>T</kbd> 开关底部讲师提示条</span>
-        <span>1 / 12</span>
+        <span>1 / 13</span>
       </div>
     </section>
 
@@ -377,7 +419,7 @@
       </div>
       <div class="slide-footer">
         <span>先开口讲顺了，才算真的装进脑子里！哪个点模糊我们就停下来多举一个例子。</span>
-        <span>2 / 12</span>
+        <span>2 / 13</span>
       </div>
     </section>
 
@@ -414,7 +456,7 @@
       </div>
       <div class="slide-footer">
         <span>没有软件，再贵的电脑硬件也做不出一道菜！</span>
-        <span>3 / 12</span>
+        <span>3 / 13</span>
       </div>
     </section>
 
@@ -454,7 +496,7 @@
       </div>
       <div class="slide-footer">
         <span>层层分工：房客（游戏）只管做好玩的内容，杂活全交给 2 楼大管家（Windows）！</span>
-        <span>4 / 12</span>
+        <span>4 / 13</span>
       </div>
     </section>
 
@@ -501,7 +543,7 @@
       </div>
       <div class="slide-footer">
         <span>看透了 Input → Process → Output，就看透了全世界 99% 的软件！</span>
-        <span>5 / 12</span>
+        <span>5 / 13</span>
       </div>
     </section>
 
@@ -552,7 +594,7 @@
       </div>
       <div class="slide-footer">
         <span>人类写接近英语的逻辑，翻译官软件负责把它翻成 CPU 听得懂的 0 和 1！</span>
-        <span>6 / 12</span>
+        <span>6 / 13</span>
       </div>
     </section>
 
@@ -604,7 +646,7 @@
       </div>
       <div class="slide-footer">
         <span>形态不同，但本质全都是一套“输入 → 处理 → 输出”的规则集合。</span>
-        <span>7 / 12</span>
+        <span>7 / 13</span>
       </div>
     </section>
 
@@ -659,11 +701,82 @@
       </div>
       <div class="slide-footer">
         <span>前端负责“好看好点”（你电脑上），后端负责“算真账和防外挂”（服务器上）。</span>
-        <span>8 / 12</span>
+        <span>8 / 13</span>
       </div>
     </section>
 
-    <!-- Slide 9: Algorithm Robot Game -->
+    <!-- Slide 9: Program = Data Structures + Algorithms -->
+    <section class="slide" data-note="⏱️ 39:00-42:30 | 重点引出图灵奖经典名言“程序 = 数据结构 + 算法”。不讲链表/复杂度公式，只用 Minecraft 快捷栏、商店价目表、文件夹目录树和“找第 63 本书”互动对比让他们一秒顿悟！">
+      <div class="slide-header">
+        <span class="slide-tag amber">🧩 程序的黄金公式</span>
+        <span class="slide-tag">39:00 – 42:30</span>
+      </div>
+      <div>
+        <h2 class="slide-title">程序到底是什么？数据结构 + 算法！</h2>
+      </div>
+      <div class="slide-body">
+        <div class="dsa-formula">
+          <span class="dsa-chip" style="border-color:var(--cyan); color:#7dd3fc;">📦 数据结构（怎么装数据）</span>
+          <span>+</span>
+          <span class="dsa-chip" style="border-color:var(--emerald); color:#6ee7b7;">📋 算法（按什么步骤干活）</span>
+          <span>=</span>
+          <span class="dsa-chip" style="border-color:var(--amber); color:#fde68a;">💻 程序 / 软件</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-compact card-accent-cyan">
+            <h4>1. 列表（List）· 排队格子</h4>
+            <p>就像 <strong>Minecraft 快捷栏</strong>，按编号 0,1,2,3 依次放装备：</p>
+            <div class="hotbar-mini">
+              <div class="hb-slot">⛏️<br />[0]</div>
+              <div class="hb-slot">🗡️<br />[1]</div>
+              <div class="hb-slot">🍎<br />[2]</div>
+              <div class="hb-slot">🪵<br />[3]</div>
+            </div>
+          </div>
+
+          <div class="card card-compact card-accent-amber">
+            <h4>2. 字典 / 表格（Map）· 秒查</h4>
+            <p>就像 <strong>游戏商店价目表</strong>，给名字一秒找到对应价格：</p>
+            <div style="font-family:var(--font-mono); font-size:0.78rem; background:#090f1d; padding:6px 8px; border-radius:7px; margin-top:6px; border:1px solid rgba(148,163,184,0.28);">
+              "钻石剑" → 100 金币<br />
+              "铁胸甲" → &nbsp;60 金币
+            </div>
+          </div>
+
+          <div class="card card-compact card-accent-violet">
+            <h4>3. 树（Tree）· 层层分叉</h4>
+            <p>就像第一课看过的 <strong>Windows 文件夹目录</strong>：</p>
+            <div style="font-family:var(--font-mono); font-size:0.78rem; background:#090f1d; padding:6px 8px; border-radius:7px; margin-top:6px; border:1px solid rgba(148,163,184,0.28);">
+              C:\ → Games<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ Saves / game.py
+            </div>
+          </div>
+        </div>
+
+        <div class="book-compare">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:0.9rem;">📚 体验“选对数据结构有多重要”：在 100 本书里找第 <span style="color:var(--amber);">63</span> 本！</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-action secondary" id="bookPileBtn" type="button" style="padding:4px 10px; font-size:0.78rem;">🎲 乱堆在地上：一个个翻</button>
+              <button class="btn-action" id="bookShelfBtn" type="button" style="padding:4px 10px; font-size:0.78rem;">📚 按编号排书架：折半秒找</button>
+            </div>
+          </div>
+          <div class="meter-row" style="margin-bottom:4px;">
+            <span class="meter-label" id="bookModeLabel" style="color:var(--text-muted);">等待测试</span>
+            <div class="meter-track"><div class="meter-fill" id="bookBar" style="width:4%;"></div></div>
+            <span class="meter-val" id="bookSteps">—</span>
+          </div>
+          <div id="bookExplain" style="font-size:0.82rem; color:var(--text-muted);">点击上面两个按钮对比查找步骤和效率！</div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>先选对“盒子”装数据，再设计聪明“步骤”——下一页专门体验算法怎么跑！</span>
+        <span>9 / 13</span>
+      </div>
+    </section>
+
+    <!-- Slide 10: Algorithm Robot Game -->
     <section class="slide" data-note="⏱️ 39:30-45:00 | 超级好玩的互动！先点“演示 Bug 撞岩浆”笑一下，再清空让两个孩子口头指挥一步步拼路线点运行拿钻石！">
       <div class="slide-header">
         <span class="slide-tag green">🤖 软件的灵魂：算法（Algorithm）= 绝不含糊的说明书</span>
@@ -704,11 +817,11 @@
       </div>
       <div class="slide-footer">
         <span>电脑一点都不聪明——机器人掉进岩浆，是因为人写的步骤（算法）有 Bug！</span>
-        <span>9 / 12</span>
+        <span>10 / 13</span>
       </div>
     </section>
 
-    <!-- Slide 10: Real PC Observation -->
+    <!-- Slide 11: Real PC Observation -->
     <section class="slide" data-note="⏱️ 45:00-50:00 | 回到真实 Windows 电脑！带两人看看自己大楼里住了哪些“房客”，再按 F12 瞄一眼当前课件背后真的全是英语代码文字！">
       <div class="slide-header">
         <span class="slide-tag cyan">🔍 真机轻观察：亲眼验证今天的概念</span>
@@ -745,11 +858,11 @@
       </div>
       <div class="slide-footer">
         <span>提示：在 F12 面板里不用害怕，刷新一下页面一切都会恢复原样。</span>
-        <span>10 / 12</span>
+        <span>11 / 13</span>
       </div>
     </section>
 
-    <!-- Slide 11: 4-Question Quiz -->
+    <!-- Slide 12: 4-Question Quiz -->
     <section class="slide" data-note="⏱️ 50:00-55:00 | 轻松检验今天 4 个最大概念，两人配合拿到 4/4 金牌横幅！">
       <div class="slide-header">
         <span class="slide-tag coral">✅ 4 题软件知识快问快答</span>
@@ -807,11 +920,11 @@
       </div>
       <div class="slide-footer">
         <span>答对全部 4 题后，翻到最后一页完成大闭环并领取课后小作业！</span>
-        <span>11 / 12</span>
+        <span>12 / 13</span>
       </div>
     </section>
 
-    <!-- Slide 12: Big Picture + Tiered Notepad Homework -->
+    <!-- Slide 13: Big Picture + Tiered Notepad Homework -->
     <section class="slide" data-note="⏱️ 55:00-60:00 | 请两个孩子一人讲一半顶部的 6 步全景图！最后介绍课后趣味小作业（记事本变身小软件），点击“一键复制代码”方便直接发给他们。">
       <div class="slide-header">
         <span class="slide-tag green">🏁 全景闭环 &amp; 课后趣味小作业</span>
@@ -822,7 +935,7 @@
       </div>
       <div class="slide-body">
         <div class="chain-strip">
-          <span class="chain-node">1. 写算法与代码</span><span>➜</span>
+          <span class="chain-node">1. 数据结构 + 算法</span><span>➜</span>
           <span class="chain-node">2. 翻译成 0/1</span><span>➜</span>
           <span class="chain-node">3. 存在 SSD 磁盘</span><span>➜</span>
           <span class="chain-node">4. OS 搬进 RAM</span><span>➜</span>
@@ -853,7 +966,7 @@
       </div>
       <div class="slide-footer">
         <span><a href="../index.html">🏠 返回课程首页</a> · 最后 2 分钟请两人一人讲一半上面的 6 步全景图！</span>
-        <span>12 / 12</span>
+        <span>13 / 13</span>
       </div>
     </section>
   </main>
@@ -1084,7 +1197,37 @@
         shopLog.textContent = "试试看：直接点购买、或者点“作弊”，看看后端服务器同不同意！";
       });
 
-      // Slide 9: Interactive Robot Algorithm Grid (5x4)
+      // Slide 9: Book Search (Data Structures + Algorithms) Comparison
+      var bookPileBtn = document.getElementById("bookPileBtn");
+      var bookShelfBtn = document.getElementById("bookShelfBtn");
+      var bookModeLabel = document.getElementById("bookModeLabel");
+      var bookBar = document.getElementById("bookBar");
+      var bookSteps = document.getElementById("bookSteps");
+      var bookExplain = document.getElementById("bookExplain");
+
+      if (bookPileBtn && bookShelfBtn) {
+        bookPileBtn.addEventListener("click", function () {
+          bookModeLabel.textContent = "乱堆找书";
+          bookModeLabel.style.color = "#fb7185";
+          bookBar.style.width = "63%";
+          bookBar.classList.remove("warn");
+          bookBar.classList.add("crit");
+          bookSteps.textContent = "63 次";
+          bookExplain.textContent = "😵 乱堆在地上只能一本本翻：第 1 本、第 2 本……直到翻到第 63 次才找到！（运气差时要翻 100 次）";
+          bookExplain.style.color = "#fda4af";
+        });
+        bookShelfBtn.addEventListener("click", function () {
+          bookModeLabel.textContent = "排好书架";
+          bookModeLabel.style.color = "#34d399";
+          bookBar.style.width = "6%";
+          bookBar.classList.remove("warn", "crit");
+          bookSteps.textContent = "3 次";
+          bookExplain.textContent = "⚡ 按编号排好后直接“折半找”：先看第 50 本（往右）→ 再看第 75 本（往左）→ 直击第 63 本！仅找 3 次，快了 20 倍！";
+          bookExplain.style.color = "#6ee7b7";
+        });
+      }
+
+      // Slide 10: Interactive Robot Algorithm Grid (5x4)
       var gridEl = document.getElementById("robotGrid");
       var cmdQueueEl = document.getElementById("cmdQueue");
       var robStatusEl = document.getElementById("robStatus");
@@ -1224,7 +1367,7 @@
       });
       resetBot(true);
 
-      // Slide 11: 4-Question Quiz Score
+      // Slide 12: 4-Question Quiz Score
       var swScorePill = document.getElementById("swScorePill");
       var swWinBanner = document.getElementById("swWinBanner");
       var solvedMap = {};
@@ -1241,7 +1384,7 @@
         });
       });
 
-      // Slide 12: One-Click Copy Homework Snippet (file:/// safe fallback)
+      // Slide 13: One-Click Copy Homework Snippet (file:/// safe fallback)
       var copyHwBtn = document.getElementById("copyHwBtn");
       var hwCodeBlock = document.getElementById("hwCodeBlock");
       var copyFeedback = document.getElementById("copyFeedback");
