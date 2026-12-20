@@ -335,7 +335,7 @@
     <div class="hud-right">
       <button class="timer-pill" id="lessonTimer" type="button">▶ 60:00</button>
       <button class="hud-btn" id="prevBtn" type="button">← 上一页</button>
-      <span class="slide-counter" id="slideCounter">1 / 13</span>
+      <span class="slide-counter" id="slideCounter">1 / 14</span>
       <button class="hud-btn" id="nextBtn" type="button">下一页 →</button>
       <button class="hud-btn" id="fsBtn" type="button" title="全屏 (F)">⛶ 全屏</button>
     </div>
@@ -347,7 +347,7 @@
     <section class="slide active" data-note="⏱️ 00:00-02:00 | 启动右上角 60:00 计时器。一句话定调：第一课看清了电脑的“身体(硬件)”，今天我们把“灵魂与规则(软件)”的高层地图一次画明白！">
       <div class="slide-header">
         <span class="slide-tag">LESSON 02 · 计算机基础（60 分钟完整版）</span>
-        <span class="slide-tag green">⏱️ 60 分钟 · 13 页精讲</span>
+        <span class="slide-tag green">⏱️ 60 分钟 · 14 页精讲</span>
       </div>
       <div class="slide-body">
         <div class="cover-layout">
@@ -368,7 +368,7 @@
             <h3 style="margin-bottom:10px; text-align:center;">今日四大站</h3>
             <ul class="checklist">
               <li><strong>1. 轻复习扫雷：</strong>4 个核心问题，今天由你们来讲！</li>
-              <li><strong>2. 软件全景图：</strong>三层大楼、IPO 规律、代码翻译官与三种形态</li>
+              <li><strong>2. 软件全景图：</strong>三层大楼、IPO、翻译官、运行环境与 IDE、三种形态</li>
               <li><strong>3. 思维与观察：</strong>前后端防作弊 + 数据结构与算法 + 机器人游戏 + <code>F12</code></li>
               <li><strong>4. 总结与作业：</strong>硬件软件合体全景图 + 记事本小作业</li>
             </ul>
@@ -377,7 +377,7 @@
       </div>
       <div class="slide-footer">
         <span>按键盘 <kbd>→</kbd> 翻页 · 按 <kbd>F</kbd> 全屏 · 按 <kbd>T</kbd> 开关底部讲师提示条</span>
-        <span>1 / 13</span>
+        <span>1 / 14</span>
       </div>
     </section>
 
@@ -419,7 +419,7 @@
       </div>
       <div class="slide-footer">
         <span>先开口讲顺了，才算真的装进脑子里！哪个点模糊我们就停下来多举一个例子。</span>
-        <span>2 / 13</span>
+        <span>2 / 14</span>
       </div>
     </section>
 
@@ -456,7 +456,7 @@
       </div>
       <div class="slide-footer">
         <span>没有软件，再贵的电脑硬件也做不出一道菜！</span>
-        <span>3 / 13</span>
+        <span>3 / 14</span>
       </div>
     </section>
 
@@ -496,7 +496,7 @@
       </div>
       <div class="slide-footer">
         <span>层层分工：房客（游戏）只管做好玩的内容，杂活全交给 2 楼大管家（Windows）！</span>
-        <span>4 / 13</span>
+        <span>4 / 14</span>
       </div>
     </section>
 
@@ -543,7 +543,7 @@
       </div>
       <div class="slide-footer">
         <span>看透了 Input → Process → Output，就看透了全世界 99% 的软件！</span>
-        <span>5 / 13</span>
+        <span>5 / 14</span>
       </div>
     </section>
 
@@ -594,15 +594,67 @@
       </div>
       <div class="slide-footer">
         <span>人类写接近英语的逻辑，翻译官软件负责把它翻成 CPU 听得懂的 0 和 1！</span>
-        <span>6 / 13</span>
+        <span>6 / 14</span>
       </div>
     </section>
 
-    <!-- Slide 7: 3 Forms of Software + Halfway Break -->
-    <section class="slide" data-note="⏱️ 29:00-32:00 (讲完休息 3 分钟！) | 点出眼前这份互动课件本身就是一个“网页软件”，不用安装打开浏览器就能跑！">
+    <!-- Slide 7: Runtime Environment vs IDE -->
+    <section class="slide" data-note="⏱️ 29:00-32:30 | 重点帮孩子破除最大困惑：装了 Python 为什么还要装 PyCharm？用“发动机（运行环境）”vs“超级驾驶舱（IDE）”一秒讲透，顺便点出 Minecraft 弹缺 Java 运行环境就是缺发动机！">
+      <div class="slide-header">
+        <span class="slide-tag violet">🧰 写代码要装什么？运行环境 vs IDE</span>
+        <span class="slide-tag">29:00 – 32:30</span>
+      </div>
+      <div>
+        <h2 class="slide-title">已经装了 Python，为什么还要装 PyCharm？</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card card-accent-amber">
+            <div style="font-size:1.75rem; margin-bottom:4px;">⚙️</div>
+            <h3>运行环境（Runtime / 解释器）= 发动机</h3>
+            <p style="margin-bottom:8px;"><strong>代表：</strong><code>Python 3.13</code>、<code>Java JDK</code></p>
+            <ul class="checklist">
+              <li>✅ 真正让代码<strong>跑起来、翻译给 CPU</strong> 的核心</li>
+              <li>💡 玩 Minecraft 弹窗“缺 Java 运行环境”，就是缺这台发动机！</li>
+            </ul>
+          </div>
+
+          <div class="card card-accent-cyan">
+            <div style="font-size:1.75rem; margin-bottom:4px;">🎛️</div>
+            <h3>IDE（集成开发环境）= 超级驾驶舱</h3>
+            <p style="margin-bottom:8px;"><strong>代表：</strong><code>PyCharm</code>、<code>VS Code</code>、<code>IntelliJ</code></p>
+            <ul class="checklist">
+              <li>✅ 写错画红波浪线、自动补全、彩色高亮</li>
+              <li>✅ 一键点 <code>▶</code> 运行，还能单步暂停抓 Bug（Debug）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card card-compact" style="background:rgba(7,11,20,0.85);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong style="font-size:0.92rem;">🚗 组装你的编程战车——点点看 3 种搭配的结果：</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn-action secondary combo-btn" data-combo="ideOnly" type="button" style="padding:4px 10px; font-size:0.78rem;">🚫 只装 IDE · 没装 Python</button>
+              <button class="btn-action secondary combo-btn" data-combo="rtOnly" type="button" style="padding:4px 10px; font-size:0.78rem;">📝 只装 Python · 记事本硬写</button>
+              <button class="btn-action active-pill combo-btn" data-combo="both" type="button" style="padding:4px 10px; font-size:0.78rem;">🚀 PyCharm + Python 3.13 合体</button>
+            </div>
+          </div>
+          <div id="comboStatus" class="callout success" style="font-size:0.88rem;">
+            ✅ 丝滑起飞！PyCharm 驾驶舱帮你写代码查错，点一下绿色 ▶ 自动呼叫 Python 3.13 发动机跑起来！
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>IDE = Integrated Development Environment（把写代码、查错、运行、Debug 集成在一起）</span>
+        <span>7 / 14</span>
+      </div>
+    </section>
+
+    <!-- Slide 8: 3 Forms of Software + Halfway Break -->
+    <section class="slide" data-note="⏱️ 32:30-35:00 (讲完休息 3 分钟！) | 点出眼前这份互动课件本身就是一个“网页软件”，不用安装打开浏览器就能跑！">
       <div class="slide-header">
         <span class="slide-tag amber">📦 软件的三种常见形态</span>
-        <span class="slide-tag">29:00 – 32:00</span>
+        <span class="slide-tag">32:30 – 35:00</span>
       </div>
       <div>
         <h2 class="slide-title">为什么有的软件要下载安装，有的点开网址就能用？</h2>
@@ -646,15 +698,15 @@
       </div>
       <div class="slide-footer">
         <span>形态不同，但本质全都是一套“输入 → 处理 → 输出”的规则集合。</span>
-        <span>7 / 13</span>
+        <span>8 / 14</span>
       </div>
     </section>
 
-    <!-- Slide 8: Frontend vs Backend Anti-Cheat Simulator -->
-    <section class="slide" data-note="⏱️ 35:00-39:30 | 重点体验：先点“正常购买”失败，再点“只改前端成 99999 再买”看后端拦截外挂，最后点“打怪赚 60”再成功购买！">
+    <!-- Slide 9: Frontend vs Backend Anti-Cheat Simulator -->
+    <section class="slide" data-note="⏱️ 38:00-41:30 | 重点体验：先点“正常购买”失败，再点“只改前端成 99999 再买”看后端拦截外挂，最后点“打怪赚 60”再成功购买！">
       <div class="slide-header">
         <span class="slide-tag violet">PART 3 · 前厅与后厨：前端 vs 后端</span>
-        <span class="slide-tag">35:00 – 39:30</span>
+        <span class="slide-tag">38:00 – 41:30</span>
       </div>
       <div>
         <h2 class="slide-title">为什么外挂把屏幕金币改成 99,999，买装备还是会失败？</h2>
@@ -701,15 +753,15 @@
       </div>
       <div class="slide-footer">
         <span>前端负责“好看好点”（你电脑上），后端负责“算真账和防外挂”（服务器上）。</span>
-        <span>8 / 13</span>
+        <span>9 / 14</span>
       </div>
     </section>
 
-    <!-- Slide 9: Program = Data Structures + Algorithms -->
-    <section class="slide" data-note="⏱️ 39:00-42:30 | 重点引出图灵奖经典名言“程序 = 数据结构 + 算法”。不讲链表/复杂度公式，只用 Minecraft 快捷栏、商店价目表、文件夹目录树和“找第 63 本书”互动对比让他们一秒顿悟！">
+    <!-- Slide 10: Program = Data Structures + Algorithms -->
+    <section class="slide" data-note="⏱️ 41:30-45:00 | 重点引出图灵奖经典名言“程序 = 数据结构 + 算法”。不讲链表/复杂度公式，只用 Minecraft 快捷栏、商店价目表、文件夹目录树和“找第 63 本书”互动对比让他们一秒顿悟！">
       <div class="slide-header">
         <span class="slide-tag amber">🧩 程序的黄金公式</span>
-        <span class="slide-tag">39:00 – 42:30</span>
+        <span class="slide-tag">41:30 – 45:00</span>
       </div>
       <div>
         <h2 class="slide-title">程序到底是什么？数据结构 + 算法！</h2>
@@ -772,15 +824,15 @@
       </div>
       <div class="slide-footer">
         <span>先选对“盒子”装数据，再设计聪明“步骤”——下一页专门体验算法怎么跑！</span>
-        <span>9 / 13</span>
+        <span>10 / 14</span>
       </div>
     </section>
 
-    <!-- Slide 10: Algorithm Robot Game -->
-    <section class="slide" data-note="⏱️ 39:30-45:00 | 超级好玩的互动！先点“演示 Bug 撞岩浆”笑一下，再清空让两个孩子口头指挥一步步拼路线点运行拿钻石！">
+    <!-- Slide 11: Algorithm Robot Game -->
+    <section class="slide" data-note="⏱️ 45:00-49:00 | 超级好玩的互动！先点“演示 Bug 撞岩浆”笑一下，再清空让两个孩子口头指挥一步步拼路线点运行拿钻石！">
       <div class="slide-header">
         <span class="slide-tag green">🤖 软件的灵魂：算法（Algorithm）= 绝不含糊的说明书</span>
-        <span class="slide-tag">39:30 – 45:00</span>
+        <span class="slide-tag">45:00 – 49:00</span>
       </div>
       <div>
         <h2 class="slide-title">互动游戏：指挥“笨蛋机器人”绕开岩浆拿到钻石！</h2>
@@ -817,15 +869,15 @@
       </div>
       <div class="slide-footer">
         <span>电脑一点都不聪明——机器人掉进岩浆，是因为人写的步骤（算法）有 Bug！</span>
-        <span>10 / 13</span>
+        <span>11 / 14</span>
       </div>
     </section>
 
-    <!-- Slide 11: Real PC Observation -->
-    <section class="slide" data-note="⏱️ 45:00-50:00 | 回到真实 Windows 电脑！带两人看看自己大楼里住了哪些“房客”，再按 F12 瞄一眼当前课件背后真的全是英语代码文字！">
+    <!-- Slide 12: Real PC Observation -->
+    <section class="slide" data-note="⏱️ 49:00-52:00 | 回到真实 Windows 电脑！带两人看看自己大楼里住了哪些“房客”，再按 F12 瞄一眼当前课件背后真的全是英语代码文字！">
       <div class="slide-header">
         <span class="slide-tag cyan">🔍 真机轻观察：亲眼验证今天的概念</span>
-        <span class="slide-tag">45:00 – 50:00</span>
+        <span class="slide-tag">49:00 – 52:00</span>
       </div>
       <div>
         <h2 class="slide-title">回到你们自己的 Windows，亲手掀开软件的盖子看一眼！</h2>
@@ -858,12 +910,12 @@
       </div>
       <div class="slide-footer">
         <span>提示：在 F12 面板里不用害怕，刷新一下页面一切都会恢复原样。</span>
-        <span>11 / 13</span>
+        <span>12 / 14</span>
       </div>
     </section>
 
-    <!-- Slide 12: 4-Question Quiz -->
-    <section class="slide" data-note="⏱️ 50:00-55:00 | 轻松检验今天 4 个最大概念，两人配合拿到 4/4 金牌横幅！">
+    <!-- Slide 13: 4-Question Quiz -->
+    <section class="slide" data-note="⏱️ 52:00-56:00 | 轻松检验今天 4 个最大概念，两人配合拿到 4/4 金牌横幅！">
       <div class="slide-header">
         <span class="slide-tag coral">✅ 4 题软件知识快问快答</span>
         <span class="quiz-score-pill" id="swScorePill">答对题数：0 / 4</span>
@@ -920,15 +972,15 @@
       </div>
       <div class="slide-footer">
         <span>答对全部 4 题后，翻到最后一页完成大闭环并领取课后小作业！</span>
-        <span>12 / 13</span>
+        <span>13 / 14</span>
       </div>
     </section>
 
-    <!-- Slide 13: Big Picture + Tiered Notepad Homework -->
-    <section class="slide" data-note="⏱️ 55:00-60:00 | 请两个孩子一人讲一半顶部的 6 步全景图！最后介绍课后趣味小作业（记事本变身小软件），点击“一键复制代码”方便直接发给他们。">
+    <!-- Slide 14: Big Picture + Tiered Notepad Homework -->
+    <section class="slide" data-note="⏱️ 56:00-60:00 | 请两个孩子一人讲一半顶部的 6 步全景图！最后介绍课后趣味小作业（记事本变身小软件），点击“一键复制代码”方便直接发给他们。">
       <div class="slide-header">
         <span class="slide-tag green">🏁 全景闭环 &amp; 课后趣味小作业</span>
-        <span class="slide-tag">55:00 – 60:00</span>
+        <span class="slide-tag">56:00 – 60:00</span>
       </div>
       <div>
         <h2 class="slide-title">两节课合体一张图 + 回家 5 分钟做你的第一个“活软件”</h2>
@@ -966,7 +1018,7 @@
       </div>
       <div class="slide-footer">
         <span><a href="../index.html">🏠 返回课程首页</a> · 最后 2 分钟请两人一人讲一半上面的 6 步全景图！</span>
-        <span>13 / 13</span>
+        <span>14 / 14</span>
       </div>
     </section>
   </main>
@@ -1129,7 +1181,38 @@
         });
       }
 
-      // Slide 8: Frontend vs Backend Anti-Cheat Shop
+      // Slide 7: Runtime vs IDE 3-Combo Simulator
+      var comboBtns = document.querySelectorAll(".combo-btn");
+      var comboStatus = document.getElementById("comboStatus");
+      var combos = {
+        ideOnly: {
+          cls: "callout danger",
+          text: "❌ 驾驶舱再豪华，没有发动机也开不动！启动时会报错：No Python interpreter configured!"
+        },
+        rtOnly: {
+          cls: "callout warn",
+          text: "⚠️ 能跑！但记事本没有彩色高亮、自动补全和红线纠错，漏个括号要瞪眼找半天，像开没有仪表盘的裸车。"
+        },
+        both: {
+          cls: "callout success",
+          text: "✅ 丝滑起飞！PyCharm 驾驶舱帮你写代码查错，点一下绿色 ▶ 自动呼叫 Python 3.13 发动机跑起来！"
+        }
+      };
+      comboBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var c = combos[btn.getAttribute("data-combo")];
+          if (!c || !comboStatus) return;
+          comboBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active-pill", active);
+            b.classList.toggle("secondary", !active);
+          });
+          comboStatus.className = c.cls;
+          comboStatus.textContent = c.text;
+        });
+      });
+
+      // Slide 9: Frontend vs Backend Anti-Cheat Shop
       var frontCoinsEl = document.getElementById("frontCoins");
       var backCoinsEl = document.getElementById("backCoins");
       var frontBagEl = document.getElementById("frontBag");
@@ -1197,7 +1280,7 @@
         shopLog.textContent = "试试看：直接点购买、或者点“作弊”，看看后端服务器同不同意！";
       });
 
-      // Slide 9: Book Search (Data Structures + Algorithms) Comparison
+      // Slide 10: Book Search (Data Structures + Algorithms) Comparison
       var bookPileBtn = document.getElementById("bookPileBtn");
       var bookShelfBtn = document.getElementById("bookShelfBtn");
       var bookModeLabel = document.getElementById("bookModeLabel");
@@ -1227,7 +1310,7 @@
         });
       }
 
-      // Slide 10: Interactive Robot Algorithm Grid (5x4)
+      // Slide 11: Interactive Robot Algorithm Grid (5x4)
       var gridEl = document.getElementById("robotGrid");
       var cmdQueueEl = document.getElementById("cmdQueue");
       var robStatusEl = document.getElementById("robStatus");
@@ -1367,7 +1450,7 @@
       });
       resetBot(true);
 
-      // Slide 12: 4-Question Quiz Score
+      // Slide 13: 4-Question Quiz Score
       var swScorePill = document.getElementById("swScorePill");
       var swWinBanner = document.getElementById("swWinBanner");
       var solvedMap = {};
@@ -1384,7 +1467,7 @@
         });
       });
 
-      // Slide 13: One-Click Copy Homework Snippet (file:/// safe fallback)
+      // Slide 14: One-Click Copy Homework Snippet (file:/// safe fallback)
       var copyHwBtn = document.getElementById("copyHwBtn");
       var hwCodeBlock = document.getElementById("hwCodeBlock");
       var copyFeedback = document.getElementById("copyFeedback");
